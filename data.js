@@ -40,8 +40,8 @@ const SIDIBAY_DATA = {
     }
   ],
 
-  // ------------------------------------------------------------------------
-  // 2. BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO
+    // ------------------------------------------------------------------------
+  // 2. BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO (3 CLEAN CARDS + INNER RECORDS)
   // ------------------------------------------------------------------------
   book1: [
     {
@@ -49,42 +49,45 @@ const SIDIBAY_DATA = {
       part: "PART 1 • EXPERIMENTS 01–10",
       title: "Foundational Physics & Mechanics Investigations",
       status: "COMPLETED",
-      summary: "Structured laboratory records covering fundamental forces, motion, simple machines, and energy transfer.",
-      aim: "To verify core physical principles through repeatable hands-on setups and accurate measurement.",
-      theory: "Classical mechanics, conservation of energy, and mechanical advantage in basic physical systems.",
-      materials: "Standard laboratory instruments, weights, pulleys, measuring scales, and timing apparatus.",
-      procedure: "Assembled apparatus according to schematic, recorded three trial runs per variable, and calculated averages.",
-      observations: "Measured values aligned closely with theoretical predictions once friction losses were accounted for.",
-      conclusion: "Established baseline experimental discipline and structured documentation standards for the SIDIBAY archive.",
-      pdfUrl: "assets/pdfs/Book1_Part1_Experiments_1_to_10.pdf"
+      summary: "Structured laboratory records covering optics, refraction, infrared detection, electrostatics, electromagnetism, and magnetic fields.",
+      pdfUrl: "assets/pdfs/Book_1_Science_Experiment_Portfolio.pdf",
+      experiments: [
+        { num: "01", title: "Refraction and Dispersion of Light", status: "COMPLETED", aim: "To observe light bending and separating into its color spectrum through a prism.", theory: "Snell's Law & wavelength-dependent refractive index.", materials: "Light source, prism, white screen.", procedure: "Directed a narrow light beam through a prism onto a screen.", observations: "Documented in Part 01 PDF.", conclusion: "Different wavelengths refract at different angles." },
+        { num: "02", title: "Apparent Rising of a Coin in Water", status: "COMPLETED", aim: "To observe apparent depth vs. real depth at a water-air boundary.", theory: "Light bending away from the normal when exiting water into air.", materials: "Opaque cup, coin, water.", procedure: "Poured water into cup until hidden coin became visible.", observations: "Documented in Part 01 PDF.", conclusion: "Refraction shifts the apparent image upward." },
+        { num: "03", title: "Broken Pencil Experiment", status: "COMPLETED", aim: "To demonstrate optical displacement of a partially submerged object.", theory: "Differential refraction across air and water interfaces.", materials: "Clear glass, water, pencil.", procedure: "Placed pencil obliquely in half-filled glass of water.", observations: "Documented in Part 01 PDF.", conclusion: "Submerged section appears bent at the waterline." },
+        { num: "04", title: "Infrared Detection Using a Smartphone Camera", status: "COMPLETED", aim: "To detect invisible near-infrared LED emissions using a CMOS sensor.", theory: "Silicon camera sensors detect ~700–1000 nm near-IR.", materials: "IR remote control, smartphone camera.", procedure: "Pointed IR remote at camera lens while pressing buttons.", observations: "Documented in Part 01 PDF.", conclusion: "Camera sensor reveals flashing violet-white IR pulses." },
+        { num: "05", title: "Electroscope", status: "COMPLETED", aim: "To detect static electric charge using conductive foil leaves.", theory: "Like charges repel, causing conductive leaves to diverge.", materials: "Insulated jar, metal rod, foil leaves.", procedure: "Brought a statically charged rod to the top terminal.", observations: "Documented in Part 01 PDF.", conclusion: "Leaves separate upon charge transfer and collapse when grounded." },
+        { num: "06", title: "Faraday’s Electromagnetic Induction", status: "COMPLETED", aim: "To induce electric current by moving a magnet through a copper coil.", theory: "Faraday's Law of changing magnetic flux.", materials: "Copper coil, permanent magnet, galvanometer/multimeter.", procedure: "Moved magnet into and out of coil core.", observations: "Documented in Part 01 PDF.", conclusion: "Relative motion between magnet and coil induces EMF." },
+        { num: "07", title: "Homemade Electromagnet", status: "COMPLETED", aim: "To build a switchable DC electromagnet using an iron core.", theory: "Ampère's Law & magnetic flux concentration in iron.", materials: "Iron core, insulated copper wire, DC battery, switch.", procedure: "Wrapped copper turns around iron core and energized briefly.", observations: "Documented in Part 01 PDF.", conclusion: "Attracted ferromagnetic objects while current flowed." },
+        { num: "08", title: "Homemade Electric Motor", status: "COMPLETED", aim: "To convert DC electrical energy into continuous rotation.", theory: "Lorentz Force acting on a current-carrying armature loop.", materials: "Copper coil armature, permanent magnet, DC cell, supports.", procedure: "Balanced coil above magnet and applied DC power.", observations: "Documented in Part 01 PDF.", conclusion: "Achieved sustained rotational spin." },
+        { num: "09", title: "Oersted’s Experiment", status: "COMPLETED", aim: "To show that electric current creates a magnetic field.", theory: "Right-Hand Grip Rule around a current-carrying wire.", materials: "Compass, straight wire, DC power source.", procedure: "Aligned wire over compass needle and closed circuit briefly.", observations: "Documented in Part 01 PDF.", conclusion: "Compass needle deflected perpendicular to current flow." },
+        { num: "10", title: "Magnetic Field Lines", status: "COMPLETED", aim: "To map magnetic flux lines around bar magnets.", theory: "Field lines emerge from North pole and enter South pole.", materials: "Bar magnet, stiff white sheet, iron filings.", procedure: "Sprinkled iron filings over magnet-covered sheet.", observations: "Documented in Part 01 PDF.", conclusion: "Filings aligned along dipole magnetic field loops." }
+      ]
     },
     {
       id: "EXP-PART-2",
       part: "PART 2 • EXPERIMENTS 11–25",
       title: "Electromagnetism, Circuits & Fluid Principles",
       status: "COMPLETED",
-      summary: "Investigations into electromagnetic induction, DC circuit behavior, and fluid pressure transmission.",
-      aim: "To explore electrical induction, series/parallel resistance behavior, and incompressible fluid force multiplication.",
-      theory: "Faraday's Law of Electromagnetic Induction, Ohm's Law, and Pascal's Principle.",
-      materials: "Copper coils, permanent magnets, multimeter, DC power supply, syringes, and tubing.",
-      procedure: "Tested coil turn ratios, measured voltage/current drops, and tracked hydraulic force ratios.",
-      observations: "Higher coil turns and faster magnetic flux changes produced measurable increases in induced voltage.",
-      conclusion: "Confirmed core principles directly applied in Book 2 hydraulic mechanisms and electromechanical actuators.",
-      pdfUrl: "assets/pdfs/Book1_Part2_Experiments_11_to_25.pdf"
+      summary: "Investigations into atomic structure, wave interference, photoelectric effect, optical devices, and hydraulic actuation.",
+      pdfUrl: "assets/pdfs/Book_1_Part_2_Science_Experiment_Portfolio.pdf",
+      experiments: [
+        { num: "11", title: "Rutherford’s Atomic Model", status: "COMPLETED", aim: "To document nuclear atomic structure from alpha-scattering evidence.", theory: "Dense positive nucleus surrounded by empty space.", materials: "Part 02 reference diagrams & notes.", procedure: "Analyzed alpha-particle deflection angles.", observations: "Documented in Part 02 PDF.", conclusion: "Established foundational nuclear atomic model." },
+        { num: "12", title: "Young’s Double-Slit Experiment", status: "COMPLETED", aim: "To study coherent wave superposition and interference fringes.", theory: "Path difference Δx = d sinθ creates bright/dark fringes.", materials: "Coherent light source, double-slit barrier, screen.", procedure: "Projected light through dual slits onto screen.", observations: "Documented in Part 02 PDF.", conclusion: "Confirmed wave interference behavior of light." },
+        { num: "13", title: "Photoelectric Effect", status: "COMPLETED", aim: "To document photon-driven electron emission principles.", theory: "E = hf − φ; threshold frequency governs emission.", materials: "Part 02 documentation & sensor diagrams.", procedure: "Evaluated frequency, intensity, and photocurrent behavior.", observations: "Documented in Part 02 PDF.", conclusion: "Underpins solar cells, LDRs, and optical sensors." },
+        { num: "14", title: "Simple Periscope", status: "COMPLETED", aim: "To redirect line of sight using two parallel 45° mirrors.", theory: "Law of Reflection across dual 45° plane surfaces.", materials: "Housing tube, two plane mirrors, 45° guide.", procedure: "Mounted parallel mirrors at 45° at opposite tube ends.", observations: "Documented in Part 02 PDF.", conclusion: "Produced clear elevated line-of-sight viewing." },
+        { num: "15", title: "Pinhole Camera", status: "COMPLETED", aim: "To project an inverted real image through a small aperture.", theory: "Rectilinear propagation of light.", materials: "Light-tight box, foil pinhole, tracing screen.", procedure: "Aimed pinhole aperture at bright scene.", observations: "Documented in Part 02 PDF.", conclusion: "Projected inverted image onto viewing screen." },
+        { num: "16", title: "Hydraulic Scissor / X Lifter", status: "IN PROGRESS", aim: "To test vertical platform lift using syringe hydraulics.", theory: "Pascal's Principle coupled with pantograph linkage.", materials: "X-frame links, pivot fasteners, syringes, tubing, water.", procedure: "Purged air from hydraulic line and tested lift cycles.", observations: "Active bench prototype under load evaluation.", conclusion: "In progress — informs Book 2 lifting mechanisms." }
+      ]
     },
     {
-      id: "EXP-026",
+      id: "EXP-PART-3",
       part: "PART 3 • PLANNED (EXP 26+)",
       title: "Sensor Calibration & Actuator Response Study",
-      status: "CONCEPT",
-      summary: "Upcoming structured investigation into ultrasonic, infrared, and load-cell sensor accuracy under varying conditions.",
-      aim: "To quantify sensor noise and response latency before integrating sensors into autonomous robotics builds.",
-      theory: "Signal conditioning, analog-to-digital conversion resolution, and environmental interference.",
-      materials: "Arduino microcontroller, ultrasonic/IR sensors, digital multimeter, calibration ruler.",
-      procedure: "Planned: Collect 50 sample readings across fixed distances and evaluate standard deviation.",
-      observations: "Awaiting setup and initial bench testing.",
-      conclusion: "Pending experimental execution.",
-      pdfUrl: ""
+      status: "PLANNED",
+      summary: "Planned future investigations into ultrasonic, infrared, and analog sensor accuracy before robotics integration.",
+      pdfUrl: "",
+      experiments: []
     }
   ],
 
