@@ -231,7 +231,7 @@ const SIDIBAY_DATA = {
   // 6. FEATURED PROJECTS & ENGINEERING GALLERY
   //    (Replace image paths with your real workshop photos in assets/images/)
   // ------------------------------------------------------------------------
-  gallery: [
+   gallery: [
     {
       title: "SIDIBAY Engineering Identity & Studio Emblem",
       category: "Brand & Studio",
@@ -240,18 +240,25 @@ const SIDIBAY_DATA = {
       caption: "Official SIDIBAY Engineering & Robotics emblem representing mechanical precision, electronics, and innovation."
     },
     {
-      title: "Hydraulic Robotic Arm Kinematics",
+      title: "Hydraulic Robotic Arm & Workshop Bench",
       category: "Hydraulic Mechanisms",
       status: "IN PROGRESS",
       image: "assets/images/bg-1.jpg",
-      caption: "Multi-axis hydraulic linkage assembly undergoing range-of-motion and fluid transmission evaluation."
+      caption: "Multi-axis hydraulic linkage assembly and scissor lifter mechanism on the studio workbench."
     },
     {
-      title: "Embedded Control & Circuit Prototyping",
+      title: "Circuit Soldering & Hardware Assembly",
       category: "Arduino & Electronics",
       status: "TESTING",
       image: "assets/images/bg-2.jpg",
-      caption: "Microcontroller wiring, sensor calibration, and power-rail isolation testing on the workbench."
+      caption: "Precision soldering and hardware assembly for embedded control modules."
+    },
+    {
+      title: "Arduino & Relay Breadboard Prototyping",
+      category: "Arduino & Electronics",
+      status: "TESTING",
+      image: "assets/images/bg-3.jpg",
+      caption: "Microcontroller wiring, relay switching, and power-rail isolation testing."
     }
-    ]
-  };
+  ]
+};
