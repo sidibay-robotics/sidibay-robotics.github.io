@@ -178,7 +178,6 @@ function renderBook1() {
           <p class="card-text">${item.summary}</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="openBook1Modal(${idx})">View Record</button>
           ${
             item.pdfUrl
               ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open PDF</a>`
@@ -405,78 +404,6 @@ function showModal(eyebrow, title, htmlContent) {
   document.getElementById("modalTitle").textContent = title;
   document.getElementById("modalBody").innerHTML = htmlContent;
   document.getElementById("recordModal").classList.add("open");
-}
-
-function openBook1Modal(idx) {
-  const exp = SIDIBAY_DATA.book1[idx];
-  showModal(
-    `${exp.id} • ${exp.part}`,
-    exp.title,
-    `
-      <div style="margin-bottom:1rem;">${getStatusBadge(exp.status)}</div>
-      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Aim:</strong> ${exp.aim}</p>
-      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Theory:</strong> ${exp.theory}</p>
-      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Materials Required:</strong> ${exp.materials}</p>
-      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Procedure:</strong> ${exp.procedure}</p>
-      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Observations:</strong> ${exp.observations}</p>
-      <p style="margin-bottom:1.2rem;"><strong style="color:#fff;">Conclusion:</strong> ${exp.conclusion}</p>
-      ${
-        exp.pdfUrl
-          ? `<a href="${exp.pdfUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Full Experiment PDF</a>`
-          : ""
-      }
-    `
-  );
-}
-
-function openBook2Modal(idx) {
-  const p = SIDIBAY_DATA.book2[idx];
-  showModal(
-    `BOOK 2 • ${p.category}`,
-    p.title,
-    `
-      <div class="id-plate">
-        <div><strong>SIDIBAY ENGINEERING &amp; ROBOTICS</strong><br/>ID: <strong>${p.id}</strong> | MODEL: <strong>${p.modelCode}</strong></div>
-        <div>REV: <strong>${p.revision}</strong><br/>STATUS: <strong>${p.status}</strong></div>
-      </div>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Project Overview:</strong> ${p.summary}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Addressed:</strong> ${p.problem || "Defined in initial concept specification; detailed engineering requirements under development."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Mechanical Design:</strong> ${p.mechanicalDesign || "Pending CAD/sketch layout and dimensional sizing."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Electronics &amp; Control:</strong> ${p.electronics || "Controller, sensor pinout, and power architecture scheduled for design stage."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Testing &amp; Verification:</strong> ${p.testing || "No physical test results recorded yet (honest archive status)."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Safety &amp; Engineering Review:</strong> ${p.safetyNotes || "Standard electrical, battery, and moving-part precautions apply prior to bench testing."}</p>
-      <p><strong style="color:#fff;">Costing &amp; Sourcing:</strong> ${p.costing || "Component BOM and estimated costs to be logged prior to procurement."}</p>
-    `
-  );
-}
-
-function openBook3Modal(idx) {
-  const f = SIDIBAY_DATA.book3[idx];
-  showModal(
-    `${f.id} • ${f.ref}`,
-    f.title,
-    `
-      <div style="margin-bottom:1rem;">${getStatusBadge(f.status)}</div>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Encountered:</strong> ${f.problem}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Root Cause Analysis:</strong> ${f.cause}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Corrective Action:</strong> ${f.action}</p>
-      <p><strong style="color:#fff;">Engineering Lesson Learned:</strong> ${f.lesson}</p>
-    `
-  );
-}
-
-function openBook4Modal(idx) {
-  const idea = SIDIBAY_DATA.book4[idx];
-  showModal(
-    `${idea.id} • RECORDED ${idea.date}`,
-    idea.title,
-    `
-      <div style="margin-bottom:1rem;">${getStatusBadge(idea.status)}</div>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem / Opportunity:</strong> ${idea.problem}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Proposed Solution:</strong> ${idea.solution}</p>
-      <p><strong style="color:#fff;">Core Engineering Principles:</strong> ${idea.principles}</p>
-    `
-  );
 }
 
 /* --------------------------------------------------------------------------
