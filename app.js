@@ -128,8 +128,43 @@ function renderAllArchiveSections() {
 
 function renderBook1() {
   const container = document.getElementById("book1Container");
-  if (!container) return;
+  const statsEl = document.getElementById("book1Stats");
+  const latestEl = document.getElementById("book1LatestNote");
+  const photoWrap = document.getElementById("book1PhotoGallery");
+  if (!container || !SIDIBAY_DATA.book1) return;
 
+  // Count experiments across all parts
+  const allInner = SIDIBAY_DATA.book1.flatMap((p) => p.experiments || []);
+  const total = allInner.length;
+  const completed = allInner.filter((e) => e.status === "COMPLETED").length;
+  const inProgress = allInner.filter((e) => e.status === "IN PROGRESS").length;
+
+  if (statsEl) {
+    statsEl.innerHTML = `
+      <div style="background:rgba(0,229,255,0.08); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(0,229,255,0.2);">
+        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">DOCUMENTED</span>
+        <strong style="color:#fff; font-size:1.05rem;">${total}</strong>
+      </div>
+      <div style="background:rgba(16,185,129,0.1); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(16,185,129,0.3);">
+        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">COMPLETED</span>
+        <strong style="color:#6ee7b7; font-size:1.05rem;">${completed}</strong>
+      </div>
+      <div style="background:rgba(30,144,255,0.12); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(30,144,255,0.3);">
+        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">IN PROGRESS</span>
+        <strong style="color:#6bb8ff; font-size:1.05rem;">${inProgress}</strong>
+      </div>
+      <div style="background:rgba(200,212,230,0.08); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(200,212,230,0.25);">
+        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">PART 3</span>
+        <strong style="color:var(--text-silver); font-size:1.05rem;">Planned</strong>
+      </div>
+    `;
+  }
+
+  if (latestEl) {
+    latestEl.textContent = "LATEST ACTIVE: Exp 16 — Hydraulic Scissor / X Lifter (Part 02)";
+  }
+
+  // Render the 3 clean Part Cards
   container.innerHTML = SIDIBAY_DATA.book1
     .map(
       (item, idx) => `
@@ -143,10 +178,10 @@ function renderBook1() {
           <p class="card-text">${item.summary}</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook1Modal(${idx})">View Record</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openBook1Modal(${idx})">View Record</button>
           ${
             item.pdfUrl
-              ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open PDF</a>`
+              ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open PDF</a>`
               : ""
           }
         </div>
@@ -154,6 +189,82 @@ function renderBook1() {
     `
     )
     .join("");
+
+  // Scientific Photography Gallery (Displays your cool experiment photos)
+  if (photoWrap) {
+    const photos = [
+      { src: "assets/images/bg-1.jpg", title: "Exp 16: Hydraulic Scissor / X Lifter & Studio Bench" },
+      { src: "assets/images/bg-2.jpg", title: "Electronics Soldering & Circuit Assembly" },
+      { src: "assets/images/bg-3.jpg", title: "Arduino & Relay Control Testing" }
+    ];
+    photoWrap.innerHTML = photos
+      .map(
+        (p) => `
+        <article class="glass-card" style="padding:0.85rem; cursor:pointer;" onclick="enlargeExperimentPhoto('${p.src}', '${p.title.replace(/'/g, "\\'")}')">
+          <img src="${p.src}" alt="${p.title}" loading="lazy"
+            style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:0.6rem; border:1px solid rgba(0,229,255,0.25);" />
+          <h4 class="card-title" style="font-size:0.92rem; margin:0;">${p.title}</h4>
+          <span style="font-size:0.72rem; color:var(--cyan); margin-top:0.35rem;">Click to enlarge ↗</span>
+        </article>
+      `
+      )
+      .join("");
+  }
+}
+
+function enlargeExperimentPhoto(src, caption) {
+  showModal(
+    "SCIENTIFIC PHOTOGRAPHY GALLERY",
+    caption,
+    `<img src="${src}" alt="${caption}" style="width:100%; max-height:70vh; object-fit:contain; border-radius:12px; border:1px solid rgba(0,229,255,0.3); background:#040914;" />`
+  );
+}
+
+function openBook1Modal(idx) {
+  const partObj = SIDIBAY_DATA.book1[idx];
+  if (!partObj) return;
+
+  const exps = partObj.experiments || [];
+  const expHtml =
+    exps.length === 0
+      ? `<p style="color:var(--text-silver); margin:1rem 0;">Experiments 26 onwards are scheduled for upcoming documentation.</p>`
+      : exps
+          .map(
+            (e) => `
+            <details style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.85rem 1rem; margin-bottom:0.75rem;">
+              <summary style="cursor:pointer; font-weight:700; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span>Exp ${e.num}: ${e.title}</span>
+                ${getStatusBadge(e.status)}
+              </summary>
+              <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid rgba(200,212,230,0.15); font-size:0.9rem;">
+                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Aim:</strong> ${e.aim}</p>
+                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Theory:</strong> ${e.theory}</p>
+                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Materials:</strong> ${e.materials}</p>
+                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Procedure:</strong> ${e.procedure}</p>
+                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Observations:</strong> ${e.observations}</p>
+                <p style="margin-bottom:0;"><strong style="color:var(--cyan);">Conclusion:</strong> ${e.conclusion}</p>
+              </div>
+            </details>
+          `
+          )
+          .join("");
+
+  showModal(
+    partObj.part,
+    partObj.title,
+    `
+      <p style="margin-bottom:1rem; color:var(--text-silver);">${partObj.summary}</p>
+      <div style="margin-bottom:1.25rem;">${expHtml}</div>
+      ${
+        partObj.pdfUrl
+          ? `<div style="display:flex; gap:0.6rem; flex-wrap:wrap; border-top:1px solid rgba(200,212,230,0.2); padding-top:1rem;">
+               <a href="${partObj.pdfUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Full PDF</a>
+               <a href="${partObj.pdfUrl}" download class="btn btn-secondary btn-sm">Download PDF</a>
+             </div>`
+          : ""
+      }
+    `
+  );
 }
 
 function renderBook2(selectedCategory) {
