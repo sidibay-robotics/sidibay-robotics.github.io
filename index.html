@@ -152,14 +152,109 @@
       </div>
     </section>
 
-    <!-- SECTION 2: BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO -->
+      <!-- SECTION 2: BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO -->
     <section id="book-1" class="section section-alt">
-      <div class="section-header">
-        <span class="section-eyebrow">ARCHIVE VOLUME 01</span>
-        <h2 class="section-title">Book 1: Science Experiment Portfolio</h2>
-        <p class="section-desc">Practical investigations, scientific observations, explanations, photographs, and conclusions organized into Part 1 (Experiments 1–10), Part 2 (Experiments 11–25), and Part 3 (Future Experiments 26+).</p>
+      <div class="section-header" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.75rem; align-items:center;">
+        <div>
+          <span class="section-eyebrow">BOOK 01 • DIGITAL SCIENTIFIC ARCHIVE</span>
+          <h2 class="section-title">Science Experiment Portfolio</h2>
+          <p class="section-desc" style="margin-bottom:1.25rem;">
+            A structured record of practical scientific investigations—documenting aims, underlying physical principles, apparatus, procedures, real observations, and visual evidence across Part 01 (Experiments 01–10), Part 02 (Experiments 11–25), and Future Archive (Experiment 26+).
+          </p>
+          <div class="btn-group" style="margin-top:0;">
+            <a href="#book1Catalogue" class="btn btn-primary btn-sm">Explore Experiments ↓</a>
+            <a href="#book1Library" class="btn btn-secondary btn-sm">Official PDF Library</a>
+          </div>
+        </div>
+
+        <!-- Book 1 Cover & Live Dynamic Statistics -->
+        <div class="glass-card" style="border-color: rgba(0,229,255,0.35);">
+          <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+            <img src="assets/images/logo.png" alt="Book 01 Cover Emblem" style="width:54px; height:54px; object-fit:contain;" />
+            <div>
+              <span class="card-id">SIDIBAY ARCHIVE VOLUME 01</span>
+              <h3 class="card-title" style="margin:0.15rem 0 0; font-size:1.05rem;">Archive Overview &amp; Status</h3>
+            </div>
+          </div>
+          <div id="book1Stats" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.65rem; font-family:var(--font-mono); font-size:0.78rem;"></div>
+          <p id="book1LatestNote" style="font-size:0.78rem; color:var(--text-muted); margin-top:0.85rem; font-family:var(--font-mono);"></p>
+        </div>
       </div>
+
+      <!-- Archive Parts Overview -->
+      <div class="grid-3" style="margin-bottom:2rem;">
+        <div class="glass-card" style="padding:1.1rem;">
+          <span class="card-id">PART 01 • EXP 01–10</span>
+          <h3 class="card-title" style="font-size:1rem;">Foundations of Scientific Experiments</h3>
+          <p class="card-text" style="margin-bottom:0; font-size:0.85rem;">Optics, refraction, infrared detection, electrostatics, electromagnetism, and magnetic fields.</p>
+        </div>
+        <div class="glass-card" style="padding:1.1rem;">
+          <span class="card-id">PART 02 • EXP 11–25</span>
+          <h3 class="card-title" style="font-size:1rem;">Advanced Scientific Investigations</h3>
+          <p class="card-text" style="margin-bottom:0; font-size:0.85rem;">Atomic models, wave interference, photoelectric effect, optical instruments, and fluid hydraulics.</p>
+        </div>
+        <div class="glass-card" style="padding:1.1rem;">
+          <span class="card-id">FUTURE ARCHIVE • EXP 26+</span>
+          <h3 class="card-title" style="font-size:1rem;">Continuing Scientific Exploration</h3>
+          <p class="card-text" style="margin-bottom:0; font-size:0.85rem;">Upcoming sensor characterization, instrumentation accuracy, and applied physics studies.</p>
+        </div>
+      </div>
+
+      <!-- Search, Part & Status Filters -->
+      <div id="book1Catalogue" style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+        <div id="book1PartFilters" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+          <select id="book1StatusFilter" aria-label="Filter by Status" style="background:rgba(6,15,34,0.8); color:#fff; border:1px solid rgba(0,229,255,0.3); border-radius:8px; padding:0.48rem 0.75rem; font-family:var(--font-mono); font-size:0.78rem;">
+            <option value="ALL">Status: All</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="IN PROGRESS">In Progress</option>
+            <option value="PLANNED">Planned</option>
+          </select>
+          <input type="search" id="book1SearchInput" placeholder="Search Exp # or title..." aria-label="Search Experiments"
+            style="background:rgba(6,15,34,0.8); color:#fff; border:1px solid rgba(0,229,255,0.3); border-radius:8px; padding:0.48rem 0.85rem; font-size:0.85rem; min-width:210px;" />
+        </div>
+      </div>
+
+      <!-- Experiment Catalogue Grid -->
       <div id="book1Container" class="grid-3"></div>
+
+      <!-- Scientific Photography Strip -->
+      <div style="margin-top:2.5rem;">
+        <span class="section-eyebrow">VISUAL EVIDENCE</span>
+        <h3 class="card-title" style="font-size:1.25rem; margin-bottom:0.85rem;">Scientific Photography Gallery</h3>
+        <div id="book1PhotoGallery" class="grid-4"></div>
+      </div>
+
+      <!-- Official Book 1 Document Library -->
+      <div id="book1Library" style="margin-top:2.5rem;">
+        <span class="section-eyebrow">OFFICIAL ARCHIVE PDFs</span>
+        <h3 class="card-title" style="font-size:1.25rem; margin-bottom:0.85rem;">Archive Document Library</h3>
+        <div class="grid-3">
+          <article class="glass-card">
+            <div>
+              <span class="card-id">PDF VOLUME 01 • PART 01</span>
+              <h4 class="card-title" style="font-size:1rem;">Book_1_Science_Experiment_Portfolio.pdf</h4>
+              <p class="card-text" style="font-size:0.85rem;">Official compiled record covering Part 01 foundational science experiments.</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <a href="assets/pdfs/Book_1_Science_Experiment_Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View PDF</a>
+              <a href="assets/pdfs/Book_1_Science_Experiment_Portfolio.pdf" download="Book_1_Science_Experiment_Portfolio.pdf" class="btn btn-secondary btn-sm">Download PDF</a>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div>
+              <span class="card-id">PDF VOLUME 01 • PART 02</span>
+              <h4 class="card-title" style="font-size:1rem;">Book_1_Part_2_Science_Experiment_Portfolio.pdf</h4>
+              <p class="card-text" style="font-size:0.85rem;">Official compiled record covering Part 02 advanced scientific investigations.</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <a href="assets/pdfs/Book_1_Part_2_Science_Experiment_Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View PDF</a>
+              <a href="assets/pdfs/Book_1_Part_2_Science_Experiment_Portfolio.pdf" download="Book_1_Part_2_Science_Experiment_Portfolio.pdf" class="btn btn-secondary btn-sm">Download PDF</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION 3: BOOK 2 — ENGINEERING DESIGN & PRODUCT DEVELOPMENT -->
