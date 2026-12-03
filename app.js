@@ -1,0 +1,395 @@
+/* ==========================================================================
+   SIDIBAY ENGINEERING & ROBOTICS — INTERACTIVE ENGINE (app.js)
+   ========================================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  initIntroScreen();
+  initNavigationAndScrollSpy();
+  initBackToTop();
+  renderAllArchiveSections();
+  initModalControls();
+});
+
+/* --------------------------------------------------------------------------
+   1. CINEMATIC STARTUP SCREEN (~6 SECONDS, ONCE PER SESSION)
+   -------------------------------------------------------------------------- */
+function initIntroScreen() {
+  const introScreen = document.getElementById("introScreen");
+  const skipBtn = document.getElementById("skipIntroBtn");
+  if (!introScreen) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const alreadyShown = sessionStorage.getItem("sidibay_intro_seen") === "true";
+
+  const hideIntro = () => {
+    introScreen.classList.add("hidden");
+    sessionStorage.setItem("sidibay_intro_seen", "true");
+  };
+
+  if (alreadyShown || prefersReducedMotion) {
+    introScreen.style.display = "none";
+    return;
+  }
+
+  const autoTimer = setTimeout(hideIntro, 5800);
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", () => {
+      clearTimeout(autoTimer);
+      hideIntro();
+    });
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. MOBILE NAVIGATION & ACTIVE SECTION SCROLL-SPY
+   -------------------------------------------------------------------------- */
+function initNavigationAndScrollSpy() {
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+  const navLinksList = document.getElementById("navLinks");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("main section[id]");
+
+  if (mobileBtn && navLinksList) {
+    mobileBtn.addEventListener("click", () => {
+      const isOpen = navLinksList.classList.toggle("open");
+      mobileBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinksList.classList.remove("open");
+        mobileBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Highlight active nav item as visitor scrolls through sections
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: "-30% 0px -55% 0px", threshold: 0.05 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+/* --------------------------------------------------------------------------
+   3. BACK-TO-TOP FLOATING BUTTON
+   -------------------------------------------------------------------------- */
+function initBackToTop() {
+  const backBtn = document.getElementById("backToTopBtn");
+  if (!backBtn) return;
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 450) {
+      backBtn.classList.add("visible");
+    } else {
+      backBtn.classList.remove("visible");
+    }
+  });
+
+  backBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   4. HELPER: STATUS BADGE GENERATOR
+   -------------------------------------------------------------------------- */
+function getStatusBadge(status) {
+  const clean = (status || "CONCEPT").toUpperCase();
+  const slug = clean.toLowerCase().replace(/\s+/g, "-");
+  return `<span class="status-badge status-${slug}">${clean}</span>`;
+}
+
+/* --------------------------------------------------------------------------
+   5. RENDER ARCHIVE SECTIONS FROM data.js
+   -------------------------------------------------------------------------- */
+function renderAllArchiveSections() {
+  if (typeof SIDIBAY_DATA === "undefined") return;
+
+  renderBook1();
+  renderBook2("ALL");
+  renderBook3();
+  renderBook4();
+  renderGallery();
+  renderActivity();
+}
+
+function renderBook1() {
+  const container = document.getElementById("book1Container");
+  if (!container) return;
+
+  container.innerHTML = SIDIBAY_DATA.book1
+    .map(
+      (item, idx) => `
+      <article class="glass-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="card-id">${item.part}</span>
+            ${getStatusBadge(item.status)}
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-text">${item.summary}</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook1Modal(${idx})">View Record</button>
+          ${
+            item.pdfUrl
+              ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open PDF</a>`
+              : ""
+          }
+        </div>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function renderBook2(selectedCategory) {
+  const container = document.getElementById("book2Container");
+  const filterWrap = document.getElementById("book2Filters");
+  if (!container) return;
+
+  const categories = ["ALL", ...new Set(SIDIBAY_DATA.book2.map((p) => p.category))];
+
+  if (filterWrap) {
+    filterWrap.innerHTML = categories
+      .map(
+        (cat) => `
+        <button type="button" class="btn btn-sm ${cat === selectedCategory ? "btn-primary" : "btn-secondary"}"
+          onclick="renderBook2('${cat.replace(/'/g, "\\'")}')">
+          ${cat}
+        </button>
+      `
+      )
+      .join("");
+  }
+
+  const filtered =
+    selectedCategory === "ALL"
+      ? SIDIBAY_DATA.book2
+      : SIDIBAY_DATA.book2.filter((p) => p.category === selectedCategory);
+
+  container.innerHTML = filtered
+    .map((proj) => {
+      const originalIndex = SIDIBAY_DATA.book2.findIndex((p) => p.id === proj.id);
+      return `
+        <article class="glass-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <span class="card-id">${proj.id} • ${proj.category}</span>
+              ${getStatusBadge(proj.status)}
+            </div>
+            <h3 class="card-title">${proj.title}</h3>
+            <p class="card-text">${proj.summary}</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook2Modal(${originalIndex})">
+            View Full Log →
+          </button>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderBook3() {
+  const container = document.getElementById("book3Container");
+  if (!container) return;
+
+  container.innerHTML = SIDIBAY_DATA.book3
+    .map(
+      (item, idx) => `
+      <article class="glass-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="card-id">${item.id} • ${item.ref}</span>
+            ${getStatusBadge(item.status)}
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-text">${item.problem}</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openBook3Modal(${idx})">
+          Read Troubleshooting Log →
+        </button>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function renderBook4() {
+  const container = document.getElementById("book4Container");
+  if (!container) return;
+
+  container.innerHTML = SIDIBAY_DATA.book4
+    .map(
+      (idea, idx) => `
+      <article class="glass-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="card-id">${idea.id} • ${idea.date}</span>
+            ${getStatusBadge(idea.status)}
+          </div>
+          <h3 class="card-title">${idea.title}</h3>
+          <p class="card-text">${idea.solution}</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openBook4Modal(${idx})">
+          Inspect Concept Notes →
+        </button>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function renderGallery() {
+  const container = document.getElementById("galleryContainer");
+  if (!container) return;
+
+  container.innerHTML = SIDIBAY_DATA.gallery
+    .map(
+      (g) => `
+      <article class="glass-card" style="padding: 1rem;">
+        <img src="${g.image}" alt="${g.title}" loading="lazy"
+          onerror="this.src='assets/images/logo.png'"
+          style="width:100%; height:200px; object-fit:cover; border-radius:10px; margin-bottom:1rem; border:1px solid rgba(0,229,255,0.2);" />
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+          <span class="card-id">${g.category}</span>
+          ${getStatusBadge(g.status)}
+        </div>
+        <h3 class="card-title" style="font-size:1.05rem;">${g.title}</h3>
+        <p class="card-text" style="margin-bottom:0;">${g.caption}</p>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function renderActivity() {
+  const container = document.getElementById("activityContainer");
+  if (!container) return;
+
+  container.innerHTML = SIDIBAY_DATA.activity
+    .map(
+      (act) => `
+      <article class="glass-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="card-id">${act.updated}</span>
+            ${getStatusBadge(act.status)}
+          </div>
+          <h3 class="card-title" style="font-size:1.05rem;">${act.area}</h3>
+          <p class="card-text">${act.description}</p>
+        </div>
+        <a href="${act.targetSection}" class="btn btn-secondary btn-sm">Jump to Section →</a>
+      </article>
+    `
+    )
+    .join("");
+}
+
+/* --------------------------------------------------------------------------
+   6. TECHNICAL RECORD MODAL & BRUSHED-SILVER IDENTIFICATION PLATES
+   -------------------------------------------------------------------------- */
+function initModalControls() {
+  const modal = document.getElementById("recordModal");
+  const closeBtn = document.getElementById("closeModalBtn");
+  if (!modal || !closeBtn) return;
+
+  closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") modal.classList.remove("open");
+  });
+}
+
+function showModal(eyebrow, title, htmlContent) {
+  document.getElementById("modalEyebrow").textContent = eyebrow;
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = htmlContent;
+  document.getElementById("recordModal").classList.add("open");
+}
+
+function openBook1Modal(idx) {
+  const exp = SIDIBAY_DATA.book1[idx];
+  showModal(
+    `${exp.id} • ${exp.part}`,
+    exp.title,
+    `
+      <div style="margin-bottom:1rem;">${getStatusBadge(exp.status)}</div>
+      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Aim:</strong> ${exp.aim}</p>
+      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Theory:</strong> ${exp.theory}</p>
+      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Materials Required:</strong> ${exp.materials}</p>
+      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Procedure:</strong> ${exp.procedure}</p>
+      <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Observations:</strong> ${exp.observations}</p>
+      <p style="margin-bottom:1.2rem;"><strong style="color:#fff;">Conclusion:</strong> ${exp.conclusion}</p>
+      ${
+        exp.pdfUrl
+          ? `<a href="${exp.pdfUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Full Experiment PDF</a>`
+          : ""
+      }
+    `
+  );
+}
+
+function openBook2Modal(idx) {
+  const p = SIDIBAY_DATA.book2[idx];
+  showModal(
+    `BOOK 2 • ${p.category}`,
+    p.title,
+    `
+      <div class="id-plate">
+        <div><strong>SIDIBAY ENGINEERING &amp; ROBOTICS</strong><br/>ID: <strong>${p.id}</strong> | MODEL: <strong>${p.modelCode}</strong></div>
+        <div>REV: <strong>${p.revision}</strong><br/>STATUS: <strong>${p.status}</strong></div>
+      </div>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Project Overview:</strong> ${p.summary}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Addressed:</strong> ${p.problem || "Defined in initial concept specification; detailed engineering requirements under development."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Mechanical Design:</strong> ${p.mechanicalDesign || "Pending CAD/sketch layout and dimensional sizing."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Electronics &amp; Control:</strong> ${p.electronics || "Controller, sensor pinout, and power architecture scheduled for design stage."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Testing &amp; Verification:</strong> ${p.testing || "No physical test results recorded yet (honest archive status)."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Safety &amp; Engineering Review:</strong> ${p.safetyNotes || "Standard electrical, battery, and moving-part precautions apply prior to bench testing."}</p>
+      <p><strong style="color:#fff;">Costing &amp; Sourcing:</strong> ${p.costing || "Component BOM and estimated costs to be logged prior to procurement."}</p>
+    `
+  );
+}
+
+function openBook3Modal(idx) {
+  const f = SIDIBAY_DATA.book3[idx];
+  showModal(
+    `${f.id} • ${f.ref}`,
+    f.title,
+    `
+      <div style="margin-bottom:1rem;">${getStatusBadge(f.status)}</div>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Encountered:</strong> ${f.problem}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Root Cause Analysis:</strong> ${f.cause}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Corrective Action:</strong> ${f.action}</p>
+      <p><strong style="color:#fff;">Engineering Lesson Learned:</strong> ${f.lesson}</p>
+    `
+  );
+}
+
+function openBook4Modal(idx) {
+  const idea = SIDIBAY_DATA.book4[idx];
+  showModal(
+    `${idea.id} • RECORDED ${idea.date}`,
+    idea.title,
+    `
+      <div style="margin-bottom:1rem;">${getStatusBadge(idea.status)}</div>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem / Opportunity:</strong> ${idea.problem}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Proposed Solution:</strong> ${idea.solution}</p>
+      <p><strong style="color:#fff;">Core Engineering Principles:</strong> ${idea.principles}</p>
+    `
+  );
+}
