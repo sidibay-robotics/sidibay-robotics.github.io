@@ -8,6 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initBackToTop();
   renderAllArchiveSections();
   initModalControls();
+  initSlidingWords();
+  initDustParticles();
 });
 
 /* --------------------------------------------------------------------------
@@ -64,7 +66,6 @@ function initNavigationAndScrollSpy() {
     });
   }
 
-  // Highlight active nav item as visitor scrolls through sections
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -175,34 +176,7 @@ function renderBook2(selectedCategory) {
       .join("");
   }
 
-  const filtered =
-    selectedCategory === "ALL"
-      ? SIDIBAY_DATA.book2
-      : SIDIBAY_DATA.book2.filter((p) => p.category === selectedCategory);
-
-  container.innerHTML = filtered
-    .map((proj) => {
-      const originalIndex = SIDIBAY_DATA.book2.findIndex((p) => p.id === proj.id);
-      return `
-        <article class="glass-card">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
-              <span class="card-id">${proj.id} • ${proj.category}</span>
-              ${getStatusBadge(proj.status)}
-            </div>
-            <h3 class="card-title">${proj.title}</h3>
-            <p class="card-text">${proj.summary}</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook2Modal(${originalIndex})">
-            View Full Log →
-          </button>
-        </article>
-      `;
-    })
-    .join("");
-}
-
-function renderBook3() {
+   function renderBook3() {
   const container = document.getElementById("book3Container");
   if (!container) return;
 
@@ -392,4 +366,103 @@ function openBook4Modal(idx) {
       <p><strong style="color:#fff;">Core Engineering Principles:</strong> ${idea.principles}</p>
     `
   );
+}
+
+/* --------------------------------------------------------------------------
+   7. SLIDING FOCUS WORDS IN HERO SECTION
+   -------------------------------------------------------------------------- */
+function initSlidingWords() {
+  const el = document.getElementById("slidingWord");
+  if (!el) return;
+
+  const words = [
+    "Mechanical Engineering",
+    "Robotics & Automation",
+    "Arduino & Embedded Systems",
+    "Hydraulic Mechanisms",
+    "Scientific Experimentation",
+    "Prototype Development"
+  ];
+  let index = 0;
+
+  setInterval(() => {
+    el.classList.add("slide-out");
+    setTimeout(() => {
+      index = (index + 1) % words.length;
+      el.textContent = words[index];
+      el.classList.remove("slide-out");
+    }, 420);
+  }, 3000);
+}
+
+/* --------------------------------------------------------------------------
+   8. SUBTLE SLOW-DRIFTING DUST PARTICLES
+   -------------------------------------------------------------------------- */
+function initDustParticles() {
+  const canvas = document.getElementById("dustCanvas");
+  if (!canvas) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const ctx = canvas.getContext("2d");
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
+
+  window.addEventListener("resize", () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 28 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 1.6 + 0.6,
+    dx: (Math.random() - 0.5) * 0.22,
+    dy: -Math.random() * 0.25 - 0.08,
+    alpha: Math.random() * 0.35 + 0.12
+  }));
+
+     function animate() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach((p) => {
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.y < 0) p.y = h;
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 229, 255, ${p.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+  const filtered =
+    selectedCategory === "ALL"
+      ? SIDIBAY_DATA.book2
+      : SIDIBAY_DATA.book2.filter((p) => p.category === selectedCategory);
+
+  container.innerHTML = filtered
+    .map((proj) => {
+      const originalIndex = SIDIBAY_DATA.book2.findIndex((p) => p.id === proj.id);
+      return `
+        <article class="glass-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <span class="card-id">${proj.id} • ${proj.category}</span>
+              ${getStatusBadge(proj.status)}
+            </div>
+            <h3 class="card-title">${proj.title}</h3>
+            <p class="card-text">${proj.summary}</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook2Modal(${originalIndex})">
+            View Full Log →
+          </button>
+        </article>
+      `;
+    })
+    .join("");
 }
