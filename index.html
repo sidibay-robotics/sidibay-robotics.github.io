@@ -27,6 +27,7 @@
   </div>
   <div class="bg-overlay" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
 
   <!-- CINEMATIC STARTUP SCREEN (~6 SECONDS) -->
   <div id="introScreen" class="intro-screen" role="dialog" aria-label="SIDIBAY Engineering Startup Introduction">
@@ -95,6 +96,10 @@
       <div class="section-header">
         <span class="section-eyebrow">DESIGN • BUILD • INNOVATE</span>
         <h1 class="section-title">WELCOME TO SIDIBAY ENGINEERING &amp; ROBOTICS</h1>
+        <div class="sliding-words-bar">
+          <span class="sliding-label">ACTIVE FOCUS //</span>
+          <span id="slidingWord" class="sliding-word">Mechanical Engineering</span>
+        </div>
         <div class="section-desc">
           <p style="margin-bottom: 0.85rem;">Hello and welcome! This is my little corner of the engineering world, where curiosity meets creativity and ideas begin to take shape.</p>
           <p style="margin-bottom: 0.85rem;">Here, I share my science experiments, engineering projects, discoveries, designs, and even the challenges I encounter along the way. Some projects are complete, some are still in progress, and others are simply ideas waiting for their turn.</p>
@@ -173,11 +178,6 @@
       <div class="section-header">
         <span class="section-eyebrow">ARCHIVE VOLUME 03</span>
         <h2 class="section-title">Book 3: Failures, Challenges &amp; Improvements</h2>
-        <p class="section-desc">Engineering is discovering why something does not work and improving it. Honest records of mechanical failures, wiring issues, power problems, and design revisions.</p>
-      </div>
-      <div id="book3Container" class="grid-3"></div>
-    </section>
-    
     <!-- SECTION 5: BOOK 4 — IDEAS & DISCOVERIES -->
     <section id="book-4" class="section">
       <div class="section-header">
