@@ -211,15 +211,15 @@ function renderBook1() {
   }
 }
 
-function enlargeExperimentPhoto(src, caption) {
+window.enlargeExperimentPhoto = function(src, caption) {
   showModal(
     "SCIENTIFIC PHOTOGRAPHY GALLERY",
     caption,
     `<img src="${src}" alt="${caption}" style="width:100%; max-height:70vh; object-fit:contain; border-radius:12px; border:1px solid rgba(0,229,255,0.3); background:#040914;" />`
   );
-}
+};
 
-function openBook1Modal(idx) {
+window.openBook1Modal = function(idx) {
   const partObj = SIDIBAY_DATA.book1[idx];
   if (!partObj) return;
 
