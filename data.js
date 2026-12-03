@@ -40,8 +40,8 @@ const SIDIBAY_DATA = {
     }
   ],
 
-    // ------------------------------------------------------------------------
-  // 2. BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO (3 CLEAN CARDS + INNER RECORDS)
+      // ------------------------------------------------------------------------
+  // 2. BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO (PART 1: 01–10, PART 2: 11–25)
   // ------------------------------------------------------------------------
   book1: [
     {
@@ -49,22 +49,57 @@ const SIDIBAY_DATA = {
       part: "PART 1 • EXPERIMENTS 01–10",
       title: "Foundational Physics & Mechanics Investigations",
       status: "COMPLETED",
-      summary: "Structured laboratory records covering optics, refraction, infrared detection, electrostatics, electromagnetism, and magnetic fields.",
+      summary: "Structured scientific investigations covering optics, refraction, infrared detection, electrostatics, electromagnetism, and magnetic fields.",
       pdfUrl: "assets/pdfs/Book_1_Science_Experiment_Portfolio.pdf",
       experiments: [
-        { num: "01", title: "Refraction and Dispersion of Light", status: "COMPLETED", aim: "To observe light bending and separating into its color spectrum through a prism.", theory: "Snell's Law & wavelength-dependent refractive index.", materials: "Light source, prism, white screen.", procedure: "Directed a narrow light beam through a prism onto a screen.", observations: "Documented in Part 01 PDF.", conclusion: "Different wavelengths refract at different angles." },
-        { num: "02", title: "Apparent Rising of a Coin in Water", status: "COMPLETED", aim: "To observe apparent depth vs. real depth at a water-air boundary.", theory: "Light bending away from the normal when exiting water into air.", materials: "Opaque cup, coin, water.", procedure: "Poured water into cup until hidden coin became visible.", observations: "Documented in Part 01 PDF.", conclusion: "Refraction shifts the apparent image upward." },
-        { num: "03", title: "Broken Pencil Experiment", status: "COMPLETED", aim: "To demonstrate optical displacement of a partially submerged object.", theory: "Differential refraction across air and water interfaces.", materials: "Clear glass, water, pencil.", procedure: "Placed pencil obliquely in half-filled glass of water.", observations: "Documented in Part 01 PDF.", conclusion: "Submerged section appears bent at the waterline." },
-        { num: "04", title: "Infrared Detection Using a Smartphone Camera", status: "COMPLETED", aim: "To detect invisible near-infrared LED emissions using a CMOS sensor.", theory: "Silicon camera sensors detect ~700–1000 nm near-IR.", materials: "IR remote control, smartphone camera.", procedure: "Pointed IR remote at camera lens while pressing buttons.", observations: "Documented in Part 01 PDF.", conclusion: "Camera sensor reveals flashing violet-white IR pulses." },
-        { num: "05", title: "Electroscope", status: "COMPLETED", aim: "To detect static electric charge using conductive foil leaves.", theory: "Like charges repel, causing conductive leaves to diverge.", materials: "Insulated jar, metal rod, foil leaves.", procedure: "Brought a statically charged rod to the top terminal.", observations: "Documented in Part 01 PDF.", conclusion: "Leaves separate upon charge transfer and collapse when grounded." },
-        { num: "06", title: "Faraday’s Electromagnetic Induction", status: "COMPLETED", aim: "To induce electric current by moving a magnet through a copper coil.", theory: "Faraday's Law of changing magnetic flux.", materials: "Copper coil, permanent magnet, galvanometer/multimeter.", procedure: "Moved magnet into and out of coil core.", observations: "Documented in Part 01 PDF.", conclusion: "Relative motion between magnet and coil induces EMF." },
-        { num: "07", title: "Homemade Electromagnet", status: "COMPLETED", aim: "To build a switchable DC electromagnet using an iron core.", theory: "Ampère's Law & magnetic flux concentration in iron.", materials: "Iron core, insulated copper wire, DC battery, switch.", procedure: "Wrapped copper turns around iron core and energized briefly.", observations: "Documented in Part 01 PDF.", conclusion: "Attracted ferromagnetic objects while current flowed." },
-        { num: "08", title: "Homemade Electric Motor", status: "COMPLETED", aim: "To convert DC electrical energy into continuous rotation.", theory: "Lorentz Force acting on a current-carrying armature loop.", materials: "Copper coil armature, permanent magnet, DC cell, supports.", procedure: "Balanced coil above magnet and applied DC power.", observations: "Documented in Part 01 PDF.", conclusion: "Achieved sustained rotational spin." },
-        { num: "09", title: "Oersted’s Experiment", status: "COMPLETED", aim: "To show that electric current creates a magnetic field.", theory: "Right-Hand Grip Rule around a current-carrying wire.", materials: "Compass, straight wire, DC power source.", procedure: "Aligned wire over compass needle and closed circuit briefly.", observations: "Documented in Part 01 PDF.", conclusion: "Compass needle deflected perpendicular to current flow." },
-        { num: "10", title: "Magnetic Field Lines", status: "COMPLETED", aim: "To map magnetic flux lines around bar magnets.", theory: "Field lines emerge from North pole and enter South pole.", materials: "Bar magnet, stiff white sheet, iron filings.", procedure: "Sprinkled iron filings over magnet-covered sheet.", observations: "Documented in Part 01 PDF.", conclusion: "Filings aligned along dipole magnetic field loops." }
+        { num: "01", title: "Refraction and Dispersion of White Light", summary: "Investigates how white light passes through a prism and separates into its component colours, forming a visible spectrum." },
+        { num: "02", title: "Apparent Rising of a Coin in Water", summary: "Demonstrates how a coin hidden by the edge of a container can appear to rise and become visible when water is added, due to refraction." },
+        { num: "03", title: "Broken Pencil Experiment", summary: "Shows how a pencil partly immersed in water appears bent or displaced because light changes direction as it passes between water and air." },
+        { num: "04", title: "Detecting Infrared Radiation with a Smartphone Camera", summary: "Investigates how a smartphone camera may detect infrared radiation from a remote control, even though infrared light is invisible to the human eye." },
+        { num: "05", title: "Homemade Electroscope", summary: "Demonstrates how electric charge can be detected using lightweight conducting leaves that separate because of electrostatic repulsion." },
+        { num: "06", title: "Faraday's Electromagnetic Induction", summary: "Investigates how moving a magnet relative to a coil changes the magnetic flux and induces an electrical voltage." },
+        { num: "07", title: "Homemade Electromagnet", summary: "Explores how electric current flowing through a coil creates a magnetic field, allowing an iron core to behave like a magnet." },
+        { num: "08", title: "Homemade Electric Motor", summary: "Demonstrates how the interaction between electric current and a magnetic field produces a turning force capable of creating mechanical motion." },
+        { num: "09", title: "Oersted's Experiment", summary: "Demonstrates that an electric current flowing through a wire produces a magnetic field that can deflect a nearby compass needle." },
+        { num: "10", title: "Homemade Magnetic Field Lines", summary: "Uses a compass to investigate and map the direction and general pattern of the magnetic field surrounding a magnet." }
       ]
     },
     {
+      id: "EXP-PART-2",
+      part: "PART 2 • EXPERIMENTS 11–25",
+      title: "Electromagnetism, Circuits & Fluid Principles",
+      status: "COMPLETED",
+      summary: "Investigations into atomic structure, wave interference, photoelectric effect, optical instruments, radio detection, electromagnetism, and condensation.",
+      pdfUrl: "assets/pdfs/Book_1_Part_2_Science_Experiment_Portfolio.pdf",
+      experiments: [
+        { num: "11", title: "Rutherford's Gold Foil Experiment — Model Demonstration", summary: "Uses a safe physical model to explain how scattering evidence led Rutherford to propose that atoms contain a tiny, dense, positively charged nucleus." },
+        { num: "12", title: "Young's Double-Slit Experiment — Home Demonstration", summary: "Explores the wave nature of light by demonstrating how overlapping light waves can produce alternating bright and dark interference bands." },
+        { num: "13", title: "Photoelectric Effect Demonstration — Light and Electrons", summary: "Studies how light transfers energy in packets called photons and how light of sufficient frequency can release electrons from certain materials." },
+        { num: "14", title: "Simple Periscope", summary: "Demonstrates how two plane mirrors redirect light through successive reflections, allowing someone to see over or around an obstacle." },
+        { num: "15", title: "Pinhole Camera", summary: "Investigates how light travels in straight lines and forms an inverted image when it passes through a small opening onto a translucent screen." },
+        { num: "16", title: "Simple Spectroscope", summary: "Explores how a spectroscope separates light into its component wavelengths, allowing different light sources to be compared through their spectral patterns." },
+        { num: "17", title: "Build a Crystal Radio Receiver", summary: "Studies how radio waves can be received and detected using a tuned circuit and detector without a battery-powered amplifier." },
+        { num: "18", title: "Small Solar-Powered Circuit", summary: "Investigates how a photovoltaic cell converts light energy into electrical energy that can operate a suitable low-voltage device." },
+        { num: "19", title: "Simple DC Generator — Rotating Magnet and Coil Demonstration", summary: "Explores electromagnetic induction by demonstrating how relative motion between a magnet and a coil can generate an electrical output." },
+        { num: "20", title: "Homemade Loudspeaker", summary: "Demonstrates how changing electrical signals cause a diaphragm to vibrate, producing sound waves." },
+        { num: "21", title: "Cloud Chamber — Concept and Safe Study", summary: "Studies how charged particles can leave visible tracks in a cloud chamber through the formation of tiny droplets in supersaturated vapour. This is a theory, simulation or supervised laboratory study." },
+        { num: "22", title: "Cloud in a Bottle — Pressure and Condensation Model", summary: "Explores how changes in pressure and temperature can influence condensation and the formation of visible mist inside a bottle." },
+        { num: "23", title: "Diffraction Grating Investigation", summary: "Investigates how a diffraction grating separates light into different wavelengths, producing visible spectral patterns." },
+        { num: "24", title: "Michelson Interferometer — Theory and Supervised Demonstration", summary: "Studies how light travelling along two different paths can recombine to produce interference patterns, demonstrating a principle used in precision measurement." },
+        { num: "25", title: "Simple LED Light Communication", summary: "Demonstrates how information can be transmitted through changing LED brightness and detected by a light sensor." }
+      ]
+    },
+    {
+      id: "EXP-PART-3",
+      part: "PART 3 • PLANNED (EXP 26+)",
+      title: "Continuing Scientific Exploration",
+      status: "PLANNED",
+      summary: "Planned future scientific investigations beginning with Experiment 26.",
+      pdfUrl: "",
+      experiments: []
+    }
+  ],
+
       id: "EXP-PART-2",
       part: "PART 2 • EXPERIMENTS 11–25",
       title: "Electromagnetism, Circuits & Fluid Principles",
