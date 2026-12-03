@@ -160,8 +160,8 @@ function renderBook1() {
     `;
   }
 
-  if (latestEl) {
-    latestEl.textContent = "LATEST ACTIVE: Exp 16 — Hydraulic Scissor / X Lifter (Part 02)";
+    if (latestEl) {
+    latestEl.textContent = "ARCHIVE STATUS: Experiments 01–25 Documented (Part 1 & Part 2)";
   }
 
   // Render the 3 clean Part Cards
@@ -211,11 +211,35 @@ function renderBook1() {
   }
 }
 
-window.enlargeExperimentPhoto = function(src, caption) {
+window.openBook1Modal = function(idx) {
+  const partObj = SIDIBAY_DATA.book1[idx];
+  if (!partObj) return;
+
+  const exps = partObj.experiments || [];
+  const expHtml =
+    exps.length === 0
+      ? `<p style="color:var(--text-silver); margin:1rem 0;">Future experiments beginning with Experiment 26 are planned and will be documented here as they are developed.</p>`
+      : exps
+          .map(
+            (e) => `
+            <article style="background:rgba(4,10,24,0.68); border:1px solid rgba(0,229,255,0.22); border-radius:12px; padding:1rem 1.15rem; margin-bottom:0.85rem;">
+              <div style="display:flex; align-items:baseline; gap:0.65rem; margin-bottom:0.4rem;">
+                <span class="card-id" style="font-size:0.82rem; font-weight:700;">EXP ${e.num}</span>
+                <h4 style="color:#fff; font-size:1.02rem; font-weight:700; margin:0;">${e.title}</h4>
+              </div>
+              <p style="color:var(--text-silver); font-size:0.92rem; line-height:1.6; margin:0;">${e.summary}</p>
+            </article>
+          `
+          )
+          .join("");
+
   showModal(
-    "SCIENTIFIC PHOTOGRAPHY GALLERY",
-    caption,
-    `<img src="${src}" alt="${caption}" style="width:100%; max-height:70vh; object-fit:contain; border-radius:12px; border:1px solid rgba(0,229,255,0.3); background:#040914;" />`
+    partObj.part,
+    partObj.title,
+    `
+      <p style="margin-bottom:1.15rem; color:var(--text-silver);">${partObj.summary}</p>
+      <div>${expHtml}</div>
+    `
   );
 };
 
