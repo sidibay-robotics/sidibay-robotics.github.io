@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIDIBAY Engineering &amp; Robotics | DESIGN • BUILD • INNOVATE</title>
+  <meta name="description" content="Personal engineering portfolio and living digital archive of Osman Sidibay — documenting science experiments, mechanical designs, robotics, failures, and future innovations." />
+
+  <!-- Custom SIDIBAY Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="apple-touch-icon" href="assets/images/logo.png" />
+
+  <!-- Clean Modern Fonts -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LAYERED ENGINEERING BACKGROUND SLIDESHOW -->
+  <div class="bg-slideshow" aria-hidden="true">
+    <div class="bg-slide bg-slide-1"></div>
+    <div class="bg-slide bg-slide-2"></div>
+    <div class="bg-slide bg-slide-3"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- CINEMATIC STARTUP SCREEN (~6 SECONDS) -->
+  <div id="introScreen" class="intro-screen" role="dialog" aria-label="SIDIBAY Engineering Startup Introduction">
+    <div class="intro-panel">
+      <img src="assets/images/logo.png" alt="SIDIBAY Engineering & Robotics Logo" class="intro-logo" />
+
+      <div class="intro-icons" aria-hidden="true">
+        <div class="intro-icon-badge" title="Control & Systems">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </div>
+        <div class="intro-icon-badge" title="Mechanical & Robotics Architecture">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <div class="intro-icon-badge" title="Research & Innovation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </div>
+      </div>
+
+      <p class="intro-kicker">Welcome to My Engineering Portfolio</p>
+      <h1 class="intro-title">SIDIBAY<br />ENGINEERING &amp; ROBOTICS</h1>
+      <p class="intro-subtitle">DESIGN • BUILD • INNOVATE</p>
+
+      <div class="intro-progress-wrap">
+        <div class="intro-progress-bar"></div>
+      </div>
+      <p class="intro-status">INITIALIZING ENGINEERING ARCHIVE…</p>
+
+      <button type="button" id="skipIntroBtn" class="skip-intro-btn">Skip Intro →</button>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Main Navigation">
+      <a href="#home" class="brand">
+        <img src="assets/images/logo.png" alt="SIDIBAY Logo" />
+        <span class="brand-text">
+          <span class="brand-name">SIDIBAY</span>
+          <span class="brand-tag">DESIGN • BUILD • INNOVATE</span>
+        </span>
+      </a>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle Navigation Menu">
+        ☰
+      </button>
+
+      <ul id="navLinks" class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#book-1" class="nav-link">Book 1: Science</a></li>
+        <li><a href="#book-2" class="nav-link">Book 2: Projects</a></li>
+        <li><a href="#book-3" class="nav-link">Book 3: Failures</a></li>
+        <li><a href="#book-4" class="nav-link">Book 4: Ideas</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#activity" class="nav-link">Activity</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTINUOUS SCROLLING PORTFOLIO -->
+  <main>
+
+    <!-- SECTION 1: HOME -->
+    <section id="home" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">DESIGN • BUILD • INNOVATE</span>
+        <h1 class="section-title">WELCOME TO SIDIBAY ENGINEERING &amp; ROBOTICS</h1>
+        <div class="section-desc">
+          <p style="margin-bottom: 0.85rem;">Hello and welcome! This is my little corner of the engineering world, where curiosity meets creativity and ideas begin to take shape.</p>
+          <p style="margin-bottom: 0.85rem;">Here, I share my science experiments, engineering projects, discoveries, designs, and even the challenges I encounter along the way. Some projects are complete, some are still in progress, and others are simply ideas waiting for their turn.</p>
+          <p>I’m learning, experimenting and improving one step at a time. There’s plenty more to explore, so let’s discover, learn and build together!</p>
+        </div>
+
+        <div class="btn-group">
+          <a href="#book-1" class="btn btn-primary">Explore My Work ↓</a>
+          <a href="#about" class="btn btn-secondary">About the Journey</a>
+        </div>
+      </div>
+
+      <!-- Four Archive Books Overview -->
+      <div class="grid-4">
+        <article class="glass-card">
+          <div>
+            <span class="card-id">BOOK 01</span>
+            <h2 class="card-title">Science Experiments</h2>
+            <p class="card-text">Structured scientific investigations containing aims, theories, materials, procedures, observations, and conclusions.</p>
+          </div>
+          <a href="#book-1" class="btn btn-secondary btn-sm">Open Book 01 →</a>
+        </article>
+
+        <article class="glass-card">
+          <div>
+            <span class="card-id">BOOK 02</span>
+            <h2 class="card-title">Engineering Projects</h2>
+            <p class="card-text">Mechanical designs, robotics, Arduino electronics, hydraulic mechanisms, technical drawings, and prototype development.</p>
+          </div>
+          <a href="#book-2" class="btn btn-secondary btn-sm">Open Book 02 →</a>
+        </article>
+
+        <article class="glass-card">
+          <div>
+            <span class="card-id">BOOK 03</span>
+            <h2 class="card-title">Failures &amp; Improvements</h2>
+            <p class="card-text">Honest records of failed experiments, broken prototypes, troubleshooting, design flaws, and lessons learned.</p>
+          </div>
+          <a href="#book-3" class="btn btn-secondary btn-sm">Open Book 03 →</a>
+        </article>
+
+        <article class="glass-card">
+          <div>
+            <span class="card-id">BOOK 04</span>
+            <h2 class="card-title">Ideas &amp; Discoveries</h2>
+            <p class="card-text">Future invention concepts, research notes, sketches, discoveries, and solutions waiting to be developed.</p>
+          </div>
+          <a href="#book-4" class="btn btn-secondary btn-sm">Open Book 04 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO -->
+    <section id="book-1" class="section section-alt">
+      <div class="section-header">
+        <span class="section-eyebrow">ARCHIVE VOLUME 01</span>
+        <h2 class="section-title">Book 1: Science Experiment Portfolio</h2>
+        <p class="section-desc">Practical investigations, scientific observations, explanations, photographs, and conclusions organized into Part 1 (Experiments 1–10), Part 2 (Experiments 11–25), and Part 3 (Future Experiments 26+).</p>
+      </div>
+      <div id="book1Container" class="grid-3"></div>
+    </section>
+
+    <!-- SECTION 3: BOOK 2 — ENGINEERING DESIGN & PRODUCT DEVELOPMENT -->
+    <section id="book-2" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">ARCHIVE VOLUME 02</span>
+        <h2 class="section-title">Book 2: Engineering Design &amp; Product Development Archive</h2>
+        <p class="section-desc">Mechanical designs, robotics, Arduino systems, hydraulic mechanisms, and the 29 catalogued engineering concepts (SE-001 through SE-029), tracked transparently across their true development lifecycle.</p>
+      </div>
+      <div id="book2Filters" class="btn-group" style="margin-top: 0; margin-bottom: 1.5rem;"></div>
+      <div id="book2Container" class="grid-3"></div>
+    </section>
+
+    <!-- SECTION 4: BOOK 3 — FAILURES, CHALLENGES & IMPROVEMENTS -->
+    <section id="book-3" class="section section-alt">
+      <div class="section-header">
+        <span class="section-eyebrow">ARCHIVE VOLUME 03</span>
+        <h2 class="section-title">Book 3: Failures, Challenges &amp; Improvements</h2>
+        <p class="section-desc">Engineering is discovering why something does not work and improving it. Honest records of mechanical failures, wiring issues, power problems, and design revisions.</p>
+      </div>
+      <div id="book3Container" class="grid-3"></div>
+    </section>
+    
+    <!-- SECTION 5: BOOK 4 — IDEAS & DISCOVERIES -->
+    <section id="book-4" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">ARCHIVE VOLUME 04</span>
+        <h2 class="section-title">Book 4: Ideas &amp; Discoveries</h2>
+        <p class="section-desc">A living notebook of future invention concepts, engineering principles, sketches, and research notes waiting for materials and development.</p>
+      </div>
+      <div id="book4Container" class="grid-3"></div>
+    </section>
+
+    <!-- SECTION 6: FEATURED PROJECTS & ENGINEERING GALLERY -->
+    <section id="gallery" class="section section-alt">
+      <div class="section-header">
+        <span class="section-eyebrow">VISUAL DOCUMENTATION</span>
+        <h2 class="section-title">Featured Projects &amp; Engineering Gallery</h2>
+        <p class="section-desc">Photographs, sketches, technical layouts, and workshop documentation from active and completed builds.</p>
+      </div>
+      <div id="galleryContainer" class="grid-3"></div>
+    </section>
+
+    <!-- SECTION 7: LIVE ENGINEERING ACTIVITY -->
+    <section id="activity" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">ARCHIVE STATUS LOG</span>
+        <h2 class="section-title">SIDIBAY Engineering Activity</h2>
+        <p class="section-desc">Current development stages, recently updated archive records, and active focus areas across the studio.</p>
+      </div>
+      <div id="activityContainer" class="grid-4"></div>
+    </section>
+
+    <!-- SECTION 8: ABOUT ME -->
+    <section id="about" class="section section-alt">
+      <div class="about-grid">
+        <div>
+          <span class="section-eyebrow">BEHIND SIDIBAY</span>
+          <h2 class="section-title">About Me — Osman Sidibay</h2>
+          <p style="margin-bottom: 1rem;">SIDIBAY Engineering &amp; Robotics was created as my personal engineering portfolio and digital archive — a dedicated space to document, organise and share my journey into science, mechanical engineering, robotics and electronics.</p>
+          <p style="margin-bottom: 1rem;">My interest goes beyond simply reading how machines work. I enjoy experimenting, sketching technical concepts, testing physical mechanisms and turning curiosity into practical working prototypes.</p>
+          <p>Every project — whether a completed robot, a simple physics experiment, or a failed circuit — is recorded here to preserve what I learn and track my steady growth as an engineer and innovator.</p>
+
+          <div class="about-highlights">
+            <span class="skill-chip">Mechanical Engineering</span>
+            <span class="skill-chip">Robotics &amp; Automation</span>
+            <span class="skill-chip">Arduino &amp; Electronics</span>
+            <span class="skill-chip">Hydraulic Mechanisms</span>
+            <span class="skill-chip">Scientific Experimentation</span>
+            <span class="skill-chip">Prototype Development</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="assets/cv/Osman_Sidibay_CV.pdf" target="_blank" rel="noopener" download="Osman_Sidibay_CV.pdf" class="btn btn-primary" id="downloadCvBtn">
+              Download My CV (PDF)
+            </a>
+            <a href="#contact" class="btn btn-secondary">Let’s Talk</a>
+          </div>
+        </div>
+
+        <div class="profile-frame">
+          <img src="assets/images/profile.jpg" alt="Osman Sidibay — Mechanical Engineering & Robotics" onerror="this.src='assets/images/logo.png'" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-header" style="text-align: center; max-width: 680px; margin: 0 auto;">
+        <span class="section-eyebrow">INITIATE COMMUNICATION</span>
+        <h2 class="section-title">LET’S CONNECT</h2>
+        <p class="section-desc" style="margin: 0 auto 1.5rem;">Have a question, an engineering idea, or an interest in my projects? I’d be happy to hear from you.</p>
+
+        <div class="btn-group" style="justify-content: center;">
+          <a href="mailto:contact@://sidibayengineering.com" class="btn btn-primary" id="letsTalkBtn">
+            LET’S TALK
+          </a>
+          <a href="mailto:contact@sidibayengineering.com" class="btn btn-secondary" id="publicEmailLink">
+            contact@sidibayengineering.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TECHNICAL RECORD MODAL -->
+  <div id="recordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+        <div>
+          <span id="modalEyebrow" class="card-id">RECORD</span>
+          <h3 id="modalTitle" class="section-title" style="font-size: 1.5rem; margin-bottom: 0;">Title</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn btn-secondary btn-sm">✕ Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to Top" title="Back to Top">
+    ↑
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><strong>SIDIBAY ENGINEERING &amp; ROBOTICS</strong> • DESIGN • BUILD • INNOVATE</p>
+    <p style="margin-top: 0.35rem;">Personal Engineering Portfolio &amp; Living Digital Archive</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
