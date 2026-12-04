@@ -171,39 +171,52 @@ const SIDIBAY_DATA = {
     { id: "SE-029", modelCode: "SDB-SE029", revision: "Rev 0.1", category: "Automation & Agricultural Technology", title: "Automatic Object Sorting Machine", status: "CONCEPT", summary: "Color/size sensor conveyor system that diverts items into separate collection bins." }
   ],
 
-  // ------------------------------------------------------------------------
+   // ------------------------------------------------------------------------
   // 4. BOOK 3 — FAILURES, CHALLENGES & IMPROVEMENTS
+  //    Allowed Statuses: "UNDER INVESTIGATION", "RETESTING", "IMPROVED", "UNRESOLVED"
   // ------------------------------------------------------------------------
   book3: [
     {
       id: "FAIL-001",
-      ref: "Hydraulic Actuation Testing",
+      project: "Hydraulic Robotic Arm & X-Lifter (PRJ-HYD-01 / PRJ-HYD-02)",
+      category: "Hydraulics & Fluid Power",
       title: "Air Bubbles & Pressure Loss in Syringe Lines",
-      status: "COMPLETED",
-      problem: "Spongy actuator movement and delayed response when pushing the master cylinder.",
-      cause: "Trapped air pockets inside the flexible tubing compressed instead of transmitting force immediately.",
-      action: "Purged the entire fluid circuit submerged in water and secured tubing ends with tight-fitting collars.",
-      lesson: "Hydraulic systems depend on complete air evacuation; even small air pockets degrade mechanical precision."
+      status: "IMPROVED",
+      problem: "Spongy actuator movement, delayed mechanical response, and incomplete stroke extension when pushing the master syringe.",
+      cause: "Trapped air pockets inside the flexible tubing compressed under load instead of transmitting incompressible fluid force immediately.",
+      action: "Disconnected the hydraulic lines, submerged both cylinders and tubing in water to evacuate all air bubbles, and secured tubing ends with tight-fitting collars.",
+      improvement: "Before: Unsealed dry-filled syringe tubes with ~25% lost stroke. After: Fully submerged-purged water circuit with reinforced collar joints.",
+      outcome: "Bench retesting confirmed immediate, stiff force transmission across linked joints with zero visible leakage.",
+      lesson: "Hydraulic systems depend on complete air evacuation; even small trapped air pockets degrade mechanical precision.",
+      photo: "assets/images/bg-1.jpg"
     },
     {
       id: "FAIL-002",
-      ref: "Arduino & Servo Prototyping",
+      project: "Arduino & Servo Control Bench (Embedded Prototyping)",
+      category: "Electronics & Power Systems",
       title: "Microcontroller Reset During High-Torque Servo Movement",
-      status: "COMPLETED",
-      problem: "The Arduino board unexpectedly rebooted whenever multiple motors started simultaneously.",
-      cause: "Drawing motor stall current directly from the microcontroller's 5V regulator caused a sudden voltage brownout.",
-      action: "Separated logic power from actuator power using an external battery supply with a shared common ground.",
-      lesson: "Always isolate high-current actuators from sensitive control electronics and include decoupling capacitors."
+      status: "IMPROVED",
+      problem: "The Arduino microcontroller unexpectedly rebooted whenever connected actuators or motors started simultaneously.",
+      cause: "Drawing motor startup/stall current directly from the microcontroller's 5V regulator caused a sudden voltage brownout on the logic rail.",
+      action: "Isolated the high-current actuator power supply from the microcontroller logic supply using an external battery source with a shared common ground wire.",
+      improvement: "Before: Single shared 5V USB/board rail powering both logic and motors. After: Dual-rail power architecture with isolated actuator supply and common ground.",
+      outcome: "Retested under repeated actuator switching cycles; microcontroller remained stable with zero resets.",
+      lesson: "Always isolate high-current motors and relays from sensitive microcontroller logic rails.",
+      photo: "assets/images/bg-3.jpg"
     },
     {
       id: "FAIL-003",
-      ref: "Structural Linkage Joints",
+      project: "Multi-Bar Mechanical Linkages (PRJ-HYD-02 Scissor Frame)",
+      category: "Mechanical Structure & Tolerances",
       title: "Lateral Wobble in Hand-Drilled Pivot Points",
-      status: "IN PROGRESS",
-      problem: "Noticeable side-to-side play across multi-bar mechanical linkages under load.",
-      cause: "Slight drill-bit drift and unbushed fasteners allowed angular deflection at pivot joints.",
-      action: "Testing wider bearing washers, tighter fastener tolerances, and jig-guided hole alignment.",
-      lesson: "Precision at pivot points determines the accuracy of the entire mechanical assembly."
+      status: "RETESTING",
+      problem: "Noticeable side-to-side play across multi-bar mechanical linkages when lifting vertical test loads.",
+      cause: "Slight hand-drill bit drift and unbushed fastener holes allowed angular deflection at pivot joints.",
+      action: "Added wider flat bearing washers on both sides of each pivot joint and tightened fastener tolerances using guide-marked hole centers.",
+      improvement: "Before: Bare unbushed pivot holes with noticeable lateral sway. After: Washer-supported pivot joints with improved alignment.",
+      outcome: "Currently retesting lateral rigidity under progressive vertical loads on the workbench.",
+      lesson: "Precision at pivot joints determines the structural accuracy of the entire mechanical assembly.",
+      photo: ""
     }
   ],
 
