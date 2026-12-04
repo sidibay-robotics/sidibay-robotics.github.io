@@ -1,20 +1,20 @@
 /* ==========================================================================
    SIDIBAY ENGINEERING & ROBOTICS — LIVING ARCHIVE DATABASE (data.js)
    Edit this file directly on GitHub to add records or update statuses.
-   Allowed Statuses: "CONCEPT", "IN PROGRESS", "TESTING", "COMPLETED"
+   Allowed Statuses: "CONCEPT", "IN PROGRESS", "TESTING", "COMPLETED", "PLANNED"
    ========================================================================== */
 
 const SIDIBAY_DATA = {
 
   // ------------------------------------------------------------------------
-  // 1. LIVE ENGINEERING ACTIVITY (Section 7)
+  // 1. LIVE ENGINEERING ACTIVITY
   // ------------------------------------------------------------------------
   activity: [
     {
       area: "SCIENCE EXPERIMENTS",
-      status: "IN PROGRESS",
-      updated: "Active Archive",
-      description: "Documenting practical scientific investigations across Part 1 (Exp 1–10) and Part 2 (Exp 11–25), preparing Experiment 26+.",
+      status: "COMPLETED",
+      updated: "25 Documented",
+      description: "Documented Experiments 01–10 (Part 1) and Experiments 11–25 (Part 2), with Part 3 (Exp 26+) planned.",
       targetSection: "#book-1"
     },
     {
@@ -40,7 +40,7 @@ const SIDIBAY_DATA = {
     }
   ],
 
-      // ------------------------------------------------------------------------
+  // ------------------------------------------------------------------------
   // 2. BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO (PART 1: 01–10, PART 2: 11–25)
   // ------------------------------------------------------------------------
   book1: [
@@ -99,39 +99,11 @@ const SIDIBAY_DATA = {
       experiments: []
     }
   ],
-
-      id: "EXP-PART-2",
-      part: "PART 2 • EXPERIMENTS 11–25",
-      title: "Electromagnetism, Circuits & Fluid Principles",
-      status: "COMPLETED",
-      summary: "Investigations into atomic structure, wave interference, photoelectric effect, optical devices, and hydraulic actuation.",
-      pdfUrl: "assets/pdfs/Book_1_Part_2_Science_Experiment_Portfolio.pdf",
-      experiments: [
-        { num: "11", title: "Rutherford’s Atomic Model", status: "COMPLETED", aim: "To document nuclear atomic structure from alpha-scattering evidence.", theory: "Dense positive nucleus surrounded by empty space.", materials: "Part 02 reference diagrams & notes.", procedure: "Analyzed alpha-particle deflection angles.", observations: "Documented in Part 02 PDF.", conclusion: "Established foundational nuclear atomic model." },
-        { num: "12", title: "Young’s Double-Slit Experiment", status: "COMPLETED", aim: "To study coherent wave superposition and interference fringes.", theory: "Path difference Δx = d sinθ creates bright/dark fringes.", materials: "Coherent light source, double-slit barrier, screen.", procedure: "Projected light through dual slits onto screen.", observations: "Documented in Part 02 PDF.", conclusion: "Confirmed wave interference behavior of light." },
-        { num: "13", title: "Photoelectric Effect", status: "COMPLETED", aim: "To document photon-driven electron emission principles.", theory: "E = hf − φ; threshold frequency governs emission.", materials: "Part 02 documentation & sensor diagrams.", procedure: "Evaluated frequency, intensity, and photocurrent behavior.", observations: "Documented in Part 02 PDF.", conclusion: "Underpins solar cells, LDRs, and optical sensors." },
-        { num: "14", title: "Simple Periscope", status: "COMPLETED", aim: "To redirect line of sight using two parallel 45° mirrors.", theory: "Law of Reflection across dual 45° plane surfaces.", materials: "Housing tube, two plane mirrors, 45° guide.", procedure: "Mounted parallel mirrors at 45° at opposite tube ends.", observations: "Documented in Part 02 PDF.", conclusion: "Produced clear elevated line-of-sight viewing." },
-        { num: "15", title: "Pinhole Camera", status: "COMPLETED", aim: "To project an inverted real image through a small aperture.", theory: "Rectilinear propagation of light.", materials: "Light-tight box, foil pinhole, tracing screen.", procedure: "Aimed pinhole aperture at bright scene.", observations: "Documented in Part 02 PDF.", conclusion: "Projected inverted image onto viewing screen." },
-        { num: "16", title: "Hydraulic Scissor / X Lifter", status: "IN PROGRESS", aim: "To test vertical platform lift using syringe hydraulics.", theory: "Pascal's Principle coupled with pantograph linkage.", materials: "X-frame links, pivot fasteners, syringes, tubing, water.", procedure: "Purged air from hydraulic line and tested lift cycles.", observations: "Active bench prototype under load evaluation.", conclusion: "In progress — informs Book 2 lifting mechanisms." }
-      ]
-    },
-    {
-      id: "EXP-PART-3",
-      part: "PART 3 • PLANNED (EXP 26+)",
-      title: "Sensor Calibration & Actuator Response Study",
-      status: "PLANNED",
-      summary: "Planned future investigations into ultrasonic, infrared, and analog sensor accuracy before robotics integration.",
-      pdfUrl: "",
-      experiments: []
-    }
-  ],
-
   // ------------------------------------------------------------------------
   // 3. BOOK 2 — ENGINEERING DESIGN & PRODUCT DEVELOPMENT ARCHIVE
-  //    (Includes Active Builds + All 29 Proposed Concepts SE-001 to SE-029)
+  //    (Active Studio Builds + All 29 Proposed Concepts SE-001 to SE-029)
   // ------------------------------------------------------------------------
   book2: [
-    // Active / Featured Studio Prototypes
     {
       id: "PRJ-HYD-01",
       modelCode: "SDB-HYD-ARM",
@@ -173,6 +145,7 @@ const SIDIBAY_DATA = {
     { id: "SE-007", modelCode: "SDB-SE007", revision: "Rev 0.1", category: "Robotics & Autonomous Systems", title: "Solar-Powered Rover", status: "CONCEPT", summary: "Lightweight exploration rover powered by photovoltaic panels and rechargeable battery storage." },
     { id: "SE-008", modelCode: "SDB-SE008", revision: "Rev 0.1", category: "Robotics & Autonomous Systems", title: "Camera-Equipped Mobile Robot", status: "CONCEPT", summary: "Remote-operated mobile platform featuring a live wireless camera feed for visual inspection." },
     { id: "SE-009", modelCode: "SDB-SE009", revision: "Rev 0.1", category: "Robotics & Autonomous Systems", title: "Expressive Interactive Robot", status: "CONCEPT", summary: "Human-friendly robot concept focused on expressive eye animations, sound cues, and responsive gestures." },
+
     { id: "SE-010", modelCode: "SDB-SE010", revision: "Rev 0.1", category: "Smart Electronics & Monitoring", title: "Smart Desk Information Station", status: "CONCEPT", summary: "Compact desktop telemetry unit displaying time, ambient temperature, humidity, and study timers." },
     { id: "SE-011", modelCode: "SDB-SE011", revision: "Rev 0.1", category: "Smart Electronics & Monitoring", title: "Smart Smoke Detection System", status: "CONCEPT", summary: "Early-warning gas/smoke sensor prototype with audible alarm. (Specialist safety review required before real deployment)." },
     { id: "SE-012", modelCode: "SDB-SE012", revision: "Rev 0.1", category: "Smart Electronics & Monitoring", title: "Air Quality Monitoring Device", status: "CONCEPT", summary: "Sensor module designed to measure particulate and indoor air quality trends." },
@@ -180,22 +153,24 @@ const SIDIBAY_DATA = {
     { id: "SE-014", modelCode: "SDB-SE014", revision: "Rev 0.1", category: "Smart Electronics & Monitoring", title: "Temperature & Humidity Monitor", status: "CONCEPT", summary: "Digital environmental logging station using calibrated DHT/BME sensors." },
     { id: "SE-015", modelCode: "SDB-SE015", revision: "Rev 0.1", category: "Smart Electronics & Monitoring", title: "Sound Detection System", status: "CONCEPT", summary: "Acoustic trigger module capable of detecting clap patterns or threshold decibel spikes." },
     { id: "SE-016", modelCode: "SDB-SE016", revision: "Rev 0.1", category: "Smart Electronics & Monitoring", title: "Smart Door Lock Prototype", status: "CONCEPT", summary: "Electronic keypad/RFID servo-actuated locking mechanism for educational access-control study." },
+
     { id: "SE-017", modelCode: "SDB-SE017", revision: "Rev 0.1", category: "Energy, Audio & Household Systems", title: "Solar Street Lighting System", status: "CONCEPT", summary: "Autonomous dusk-to-dawn LED lighting pole with solar charging and battery protection." },
     { id: "SE-018", modelCode: "SDB-SE018", revision: "Rev 0.1", category: "Energy, Audio & Household Systems", title: "Outdoor Bluetooth Speaker", status: "CONCEPT", summary: "Weather-resistant portable audio enclosure engineered for acoustic clarity and battery endurance." },
     { id: "SE-019", modelCode: "SDB-SE019", revision: "Rev 0.1", category: "Energy, Audio & Household Systems", title: "Compact Bluetooth Speaker", status: "CONCEPT", summary: "Miniaturized desktop wireless speaker focusing on clean enclosure geometry and passive bass response." },
     { id: "SE-020", modelCode: "SDB-SE020", revision: "Rev 0.1", category: "Energy, Audio & Household Systems", title: "Mini Water-Pump Fountain", status: "CONCEPT", summary: "Closed-loop micro-pump circulation system exploring fluid flow regulation." },
     { id: "SE-021", modelCode: "SDB-SE021", revision: "Rev 0.1", category: "Energy, Audio & Household Systems", title: "STEM Circuit-Building Robot Kit", status: "CONCEPT", summary: "Modular snap-together educational kit introducing beginners to circuits, motors, and sensors." },
+
     { id: "SE-022", modelCode: "SDB-SE022", revision: "Rev 0.1", category: "Advanced Exploration", title: "Mini Educational Drone", status: "CONCEPT", summary: "Lightweight quadcopter frame study focused on thrust-to-weight ratio and flight stabilization. (Supervised testing required)." },
     { id: "SE-023", modelCode: "SDB-SE023", revision: "Rev 0.1", category: "Advanced Exploration", title: "Camera Drone", status: "CONCEPT", summary: "Stabilized aerial imaging platform concept for overhead engineering documentation." },
     { id: "SE-024", modelCode: "SDB-SE024", revision: "Rev 0.1", category: "Advanced Exploration", title: "Underwater Exploration Robot", status: "CONCEPT", summary: "Tethered waterproof ROV concept exploring hull sealing, buoyancy, and thruster propulsion." },
+
     { id: "SE-025", modelCode: "SDB-SE025", revision: "Rev 0.1", category: "Automation & Agricultural Technology", title: "Mini Smart Conveyor Belt", status: "CONCEPT", summary: "Motorized belt transport system with optical object counting and variable speed control." },
     { id: "SE-026", modelCode: "SDB-SE026", revision: "Rev 0.1", category: "Automation & Agricultural Technology", title: "Automatic Plant Care System", status: "CONCEPT", summary: "Closed-loop irrigation controller combining soil moisture sensing with automated micro-pump watering." },
     { id: "SE-027", modelCode: "SDB-SE027", revision: "Rev 0.1", category: "Automation & Agricultural Technology", title: "Automatic Solar Tracker", status: "CONCEPT", summary: "Dual-LDR servo mount that orients a solar panel toward maximum light intensity." },
     { id: "SE-028", modelCode: "SDB-SE028", revision: "Rev 0.1", category: "Automation & Agricultural Technology", title: "Smart Parking Model", status: "CONCEPT", summary: "Automated gate barrier and slot-occupancy display model using IR sensors and micro-servos." },
     { id: "SE-029", modelCode: "SDB-SE029", revision: "Rev 0.1", category: "Automation & Agricultural Technology", title: "Automatic Object Sorting Machine", status: "CONCEPT", summary: "Color/size sensor conveyor system that diverts items into separate collection bins." }
-    
-    ],
-  
+  ],
+
   // ------------------------------------------------------------------------
   // 4. BOOK 3 — FAILURES, CHALLENGES & IMPROVEMENTS
   // ------------------------------------------------------------------------
@@ -231,7 +206,7 @@ const SIDIBAY_DATA = {
       lesson: "Precision at pivot points determines the accuracy of the entire mechanical assembly."
     }
   ],
-  
+
   // ------------------------------------------------------------------------
   // 5. BOOK 4 — IDEAS & DISCOVERIES
   // ------------------------------------------------------------------------
@@ -264,12 +239,11 @@ const SIDIBAY_DATA = {
       principles: "Compliant mechanisms, force distribution, Pascal's principle."
     }
   ],
-  
+
   // ------------------------------------------------------------------------
   // 6. FEATURED PROJECTS & ENGINEERING GALLERY
-  //    (Replace image paths with your real workshop photos in assets/images/)
   // ------------------------------------------------------------------------
-   gallery: [
+  gallery: [
     {
       title: "SIDIBAY Engineering Identity & Studio Emblem",
       category: "Brand & Studio",
