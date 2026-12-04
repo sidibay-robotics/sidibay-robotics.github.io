@@ -305,30 +305,111 @@ function renderBook2(selectedCategory) {
     .join("");
 }
 
-function renderBook3() {
-  const container = document.getElementById("book3Container");
-  if (!container) return;
+let book3CurrentStatus = "ALL";
 
-  container.innerHTML = SIDIBAY_DATA.book3
-    .map(
-      (item, idx) => `
-      <article class="glass-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
-            <span class="card-id">${item.id} • ${item.ref}</span>
-            ${getStatusBadge(item.status)}
-          </div>
-          <h3 class="card-title">${item.title}</h3>
-          <p class="card-text">${item.problem}</p>
-        </div>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="openBook3Modal(${idx})">
-          Read Troubleshooting Log →
+function getBook3StatusBadge(status) {
+  const clean = (status || "UNDER INVESTIGATION").toUpperCase();
+  const colors = {
+    "IMPROVED": "background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.42);",
+    "RETESTING": "background:rgba(0,229,255,0.14); color:var(--cyan); border:1px solid rgba(0,229,255,0.42);",
+    "UNDER INVESTIGATION": "background:rgba(30,144,255,0.16); color:#6bb8ff; border:1px solid rgba(30,144,255,0.42);",
+    "UNRESOLVED": "background:rgba(200,212,230,0.12); color:var(--text-silver); border:1px solid rgba(200,212,230,0.32);"
+  };
+  const style = colors[clean] || colors["UNDER INVESTIGATION"];
+  return `<span class="status-badge" style="${style}">${clean}</span>`;
+}
+
+function renderBook3(selectedStatus) {
+  if (selectedStatus) book3CurrentStatus = selectedStatus;
+  const container = document.getElementById("book3Container");
+  const filterWrap = document.getElementById("book3Filters");
+  if (!container || !SIDIBAY_DATA.book3) return;
+
+  const statuses = ["ALL", "IMPROVED", "RETESTING", "UNDER INVESTIGATION", "UNRESOLVED"];
+  if (filterWrap) {
+    filterWrap.innerHTML = statuses
+      .map(
+        (st) => `
+        <button type="button" class="btn btn-sm ${st === book3CurrentStatus ? "btn-primary" : "btn-secondary"}"
+          onclick="renderBook3('${st}')">
+          ${st === "ALL" ? "All Records" : st}
         </button>
-      </article>
-    `
-    )
+      `
+      )
+      .join("");
+  }
+
+  const filtered =
+    book3CurrentStatus === "ALL"
+      ? SIDIBAY_DATA.book3
+      : SIDIBAY_DATA.book3.filter((item) => item.status.toUpperCase() === book3CurrentStatus);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<p style="color:var(--text-silver); grid-column:1/-1;">No records currently logged under "${book3CurrentStatus}".</p>`;
+    return;
+  }
+
+  container.innerHTML = filtered
+    .map((item) => {
+      const originalIndex = SIDIBAY_DATA.book3.findIndex((x) => x.id === item.id);
+      return `
+        <article class="glass-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <span class="card-id">${item.id} • ${item.category}</span>
+              ${getBook3StatusBadge(item.status)}
+            </div>
+            <h3 class="card-title">${item.title}</h3>
+            <p style="font-size:0.78rem; color:var(--cyan); font-family:var(--font-mono); margin-bottom:0.5rem;">${item.project}</p>
+            <p class="card-text">${item.problem}</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openBook3Modal(${originalIndex})">
+            View Record →
+          </button>
+        </article>
+      `;
+    })
     .join("");
 }
+
+window.openBook3Modal = function(idx) {
+  const f = SIDIBAY_DATA.book3[idx];
+  if (!f) return;
+
+  showModal(
+    `${f.id} • ${f.category}`,
+    f.title,
+    `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.1rem;">
+        <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--cyan);">${f.project}</span>
+        ${getBook3StatusBadge(f.status)}
+      </div>
+
+      ${
+        f.photo
+          ? `<div style="margin-bottom:1.1rem;">
+               <img src="${f.photo}" alt="${f.title}" style="width:100%; max-height:240px; object-fit:cover; border-radius:10px; border:1px solid rgba(0,229,255,0.3);" />
+             </div>`
+          : ""
+      }
+
+      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem; margin-bottom:0.85rem;">
+        <p style="margin-bottom:0.6rem;"><strong style="color:var(--cyan);">1. Problem Description:</strong> ${f.problem}</p>
+        <p style="margin-bottom:0;"><strong style="color:var(--cyan);">2. Cause &amp; Investigation:</strong> ${f.cause}</p>
+      </div>
+
+      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem; margin-bottom:0.85rem;">
+        <p style="margin-bottom:0.6rem;"><strong style="color:#6ee7b7;">3. Solution Applied:</strong> ${f.action}</p>
+        <p style="margin-bottom:0;"><strong style="color:#6ee7b7;">4. Before &amp; After Design Evolution:</strong> ${f.improvement || "Iterative revision documented."}</p>
+      </div>
+
+      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem;">
+        <p style="margin-bottom:0.6rem;"><strong style="color:#fff;">5. Testing &amp; Final Outcome:</strong> ${f.outcome || "Ongoing verification."}</p>
+        <p style="margin-bottom:0;"><strong style="color:#fff;">6. Lesson Learned:</strong> ${f.lesson}</p>
+      </div>
+    `
+  );
+};
 
 function renderBook4() {
   const container = document.getElementById("book4Container");
@@ -495,20 +576,44 @@ function openBook2Modal(idx) {
   );
 }
 
-function openBook3Modal(idx) {
+window.openBook3Modal = function(idx) {
   const f = SIDIBAY_DATA.book3[idx];
+  if (!f) return;
+
   showModal(
-    `${f.id} • ${f.ref}`,
+    `${f.id} • ${f.category}`,
     f.title,
     `
-      <div style="margin-bottom:1rem;">${getStatusBadge(f.status)}</div>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Encountered:</strong> ${f.problem}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Root Cause Analysis:</strong> ${f.cause}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Corrective Action:</strong> ${f.action}</p>
-      <p><strong style="color:#fff;">Engineering Lesson Learned:</strong> ${f.lesson}</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.1rem;">
+        <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--cyan);">${f.project}</span>
+        ${getBook3StatusBadge(f.status)}
+      </div>
+
+      ${
+        f.photo
+          ? `<div style="margin-bottom:1.1rem;">
+               <img src="${f.photo}" alt="${f.title}" style="width:100%; max-height:240px; object-fit:cover; border-radius:10px; border:1px solid rgba(0,229,255,0.3);" />
+             </div>`
+          : ""
+      }
+
+      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem; margin-bottom:0.85rem;">
+        <p style="margin-bottom:0.6rem;"><strong style="color:var(--cyan);">1. Problem Description:</strong> ${f.problem}</p>
+        <p style="margin-bottom:0;"><strong style="color:var(--cyan);">2. Cause &amp; Investigation:</strong> ${f.cause}</p>
+      </div>
+
+      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem; margin-bottom:0.85rem;">
+        <p style="margin-bottom:0.6rem;"><strong style="color:#6ee7b7;">3. Solution Applied:</strong> ${f.action}</p>
+        <p style="margin-bottom:0;"><strong style="color:#6ee7b7;">4. Before &amp; After Design Evolution:</strong> ${f.improvement || "Iterative revision documented."}</p>
+      </div>
+
+      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem;">
+        <p style="margin-bottom:0.6rem;"><strong style="color:#fff;">5. Testing &amp; Final Outcome:</strong> ${f.outcome || "Ongoing verification."}</p>
+        <p style="margin-bottom:0;"><strong style="color:#fff;">6. Lesson Learned:</strong> ${f.lesson}</p>
+      </div>
     `
   );
-}
+};
 
 function openBook4Modal(idx) {
   const idea = SIDIBAY_DATA.book4[idx];
