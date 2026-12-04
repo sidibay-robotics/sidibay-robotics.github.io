@@ -1,26 +1,17 @@
 /* ==========================================================================
-   SIDIBAY ENGINEERING & ROBOTICS — INTERACTIVE ENGINE (app.js)
+   SIDIBAY ENGINEERING & ROBOTICS — OPEN-AIR INTERACTIVE ENGINE (app.js v10)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   initIntroScreen();
   initNavigationAndScrollSpy();
   initBackToTop();
+  initGalleryExperience();
   renderAllArchiveSections();
   initModalControls();
   initSlidingWords();
   initDustParticles();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  initIntroScreen();
-  initNavigationAndScrollSpy();
-  initBackToTop();
-  renderAllArchiveSections();
-  initModalControls();
-  initSlidingWords();
-  initDustParticles();
-  initLiveRevealChoreography();
+  initScrollReveal();
 });
 
 /* --------------------------------------------------------------------------
@@ -39,7 +30,7 @@ function initIntroScreen() {
     introScreen.classList.add("hidden");
     sessionStorage.setItem("sidibay_intro_seen", "true");
     if (homeSec) {
-      setTimeout(() => homeSec.classList.add("is-visible"), 150);
+      setTimeout(() => homeSec.classList.add("is-visible"), 140);
     }
   };
 
@@ -60,7 +51,7 @@ function initIntroScreen() {
 }
 
 /* --------------------------------------------------------------------------
-   2. MOBILE NAVIGATION & ACTIVE SECTION SCROLL-SPY
+   2. FLOATING PILL NAVIGATION & ACTIVE SECTION SCROLL-SPY
    -------------------------------------------------------------------------- */
 function initNavigationAndScrollSpy() {
   const mobileBtn = document.getElementById("mobileMenuBtn");
@@ -120,7 +111,37 @@ function initBackToTop() {
 }
 
 /* --------------------------------------------------------------------------
-   4. HELPER: STATUS BADGE GENERATOR
+   4. DEDICATED SEPARATE GALLERY EXPERIENCE
+   -------------------------------------------------------------------------- */
+function initGalleryExperience() {
+  const openBtn = document.getElementById("openGalleryBtn");
+  const closeBtn = document.getElementById("closeGalleryBtn");
+  const overlay = document.getElementById("galleryExperience");
+  if (!openBtn || !closeBtn || !overlay) return;
+
+  openBtn.addEventListener("click", () => {
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+  });
+
+  const closeOverlay = () => {
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+  };
+
+  closeBtn.addEventListener("click", closeOverlay);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("open")) {
+      const recordModal = document.getElementById("recordModal");
+      if (!recordModal || !recordModal.classList.contains("open")) {
+        closeOverlay();
+      }
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   5. HELPER: STATUS BADGES
    -------------------------------------------------------------------------- */
 function getStatusBadge(status) {
   const clean = (status || "CONCEPT").toUpperCase();
@@ -128,15 +149,26 @@ function getStatusBadge(status) {
   return `<span class="status-badge status-${slug}">${clean}</span>`;
 }
 
+function getBook3StatusBadge(status) {
+  const clean = (status || "UNDER INVESTIGATION").toUpperCase();
+  const colors = {
+    "IMPROVED": "background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.42);",
+    "RETESTING": "background:rgba(0,229,255,0.14); color:var(--cyan); border:1px solid rgba(0,229,255,0.42);",
+    "UNDER INVESTIGATION": "background:rgba(30,144,255,0.16); color:#6bb8ff; border:1px solid rgba(30,144,255,0.42);",
+    "UNRESOLVED": "background:rgba(200,212,230,0.12); color:var(--text-silver); border:1px solid rgba(200,212,230,0.32);"
+  };
+  const style = colors[clean] || colors["UNDER INVESTIGATION"];
+  return `<span class="status-badge" style="${style}">${clean}</span>`;
+}
 /* --------------------------------------------------------------------------
-   5. RENDER ARCHIVE SECTIONS FROM data.js
+   6. RENDER ALL ARCHIVE SECTIONS FROM data.js
    -------------------------------------------------------------------------- */
 function renderAllArchiveSections() {
   if (typeof SIDIBAY_DATA === "undefined") return;
 
   renderBook1();
   renderBook2("ALL");
-  renderBook3();
+  renderBook3("ALL");
   renderBook4();
   renderGallery();
   renderActivity();
@@ -146,31 +178,30 @@ function renderBook1() {
   const container = document.getElementById("book1Container");
   const statsEl = document.getElementById("book1Stats");
   const latestEl = document.getElementById("book1LatestNote");
-  const photoWrap = document.getElementById("book1PhotoGallery");
   if (!container || !SIDIBAY_DATA.book1) return;
 
   const allInner = SIDIBAY_DATA.book1.flatMap((p) => p.experiments || []);
   const total = allInner.length;
-  const completed = allInner.filter((e) => e.status === "COMPLETED").length;
+  const completed = allInner.filter((e) => !e.status || e.status === "COMPLETED").length;
   const inProgress = allInner.filter((e) => e.status === "IN PROGRESS").length;
 
   if (statsEl) {
     statsEl.innerHTML = `
-      <div style="background:rgba(0,229,255,0.08); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(0,229,255,0.2);">
-        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">DOCUMENTED</span>
-        <strong style="color:#fff; font-size:1.05rem;">${total}</strong>
+      <div class="open-item" style="text-align:center; padding:0.85rem;">
+        <span class="card-id">DOCUMENTED</span>
+        <strong style="color:#fff; font-size:1.3rem;">${total}</strong>
       </div>
-      <div style="background:rgba(16,185,129,0.1); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(16,185,129,0.3);">
-        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">COMPLETED</span>
-        <strong style="color:#6ee7b7; font-size:1.05rem;">${completed}</strong>
+      <div class="open-item" style="text-align:center; padding:0.85rem;">
+        <span class="card-id">COMPLETED</span>
+        <strong style="color:#6ee7b7; font-size:1.3rem;">${completed}</strong>
       </div>
-      <div style="background:rgba(30,144,255,0.12); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(30,144,255,0.3);">
-        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">IN PROGRESS</span>
-        <strong style="color:#6bb8ff; font-size:1.05rem;">${inProgress}</strong>
+      <div class="open-item" style="text-align:center; padding:0.85rem;">
+        <span class="card-id">IN PROGRESS</span>
+        <strong style="color:#6bb8ff; font-size:1.3rem;">${inProgress}</strong>
       </div>
-      <div style="background:rgba(200,212,230,0.08); padding:0.55rem 0.75rem; border-radius:8px; border:1px solid rgba(200,212,230,0.25);">
-        <span style="color:var(--text-muted); display:block; font-size:0.68rem;">PART 3</span>
-        <strong style="color:var(--text-silver); font-size:1.05rem;">Planned</strong>
+      <div class="open-item" style="text-align:center; padding:0.85rem;">
+        <span class="card-id">PART 03</span>
+        <strong style="color:var(--text-silver); font-size:1.3rem;">Planned</strong>
       </div>
     `;
   }
@@ -182,7 +213,7 @@ function renderBook1() {
   container.innerHTML = SIDIBAY_DATA.book1
     .map(
       (item, idx) => `
-      <article class="glass-card">
+      <article class="open-item reveal-up">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
             <span class="card-id">${item.part}</span>
@@ -203,35 +234,7 @@ function renderBook1() {
     `
     )
     .join("");
-
-  if (photoWrap) {
-    const photos = [
-      { src: "assets/images/bg-1.jpg", title: "Workshop Bench & Mechanical Prototypes" },
-      { src: "assets/images/bg-2.jpg", title: "Electronics Soldering & Circuit Assembly" },
-      { src: "assets/images/bg-3.jpg", title: "Arduino & Relay Control Testing" }
-    ];
-    photoWrap.innerHTML = photos
-      .map(
-        (p) => `
-        <article class="glass-card" style="padding:0.85rem; cursor:pointer;" onclick="enlargeExperimentPhoto('${p.src}', '${p.title.replace(/'/g, "\\'")}')">
-          <img src="${p.src}" alt="${p.title}" loading="lazy"
-            style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:0.6rem; border:1px solid rgba(0,229,255,0.25);" />
-          <h4 class="card-title" style="font-size:0.92rem; margin:0;">${p.title}</h4>
-          <span style="font-size:0.72rem; color:var(--cyan); margin-top:0.35rem;">Click to enlarge ↗</span>
-        </article>
-      `
-      )
-      .join("");
-  }
 }
-
-window.enlargeExperimentPhoto = function(src, caption) {
-  showModal(
-    "SCIENTIFIC PHOTOGRAPHY GALLERY",
-    caption,
-    `<img src="${src}" alt="${caption}" style="width:100%; max-height:70vh; object-fit:contain; border-radius:12px; border:1px solid rgba(0,229,255,0.3); background:#040914;" />`
-  );
-};
 
 window.openBook1Modal = function(idx) {
   const partObj = SIDIBAY_DATA.book1[idx];
@@ -271,7 +274,7 @@ function renderBook2(selectedCategory) {
   if (selectedCategory) book2CurrentCategory = selectedCategory;
   const container = document.getElementById("book2Container");
   const filterWrap = document.getElementById("book2Filters");
-  if (!container) return;
+  if (!container || !SIDIBAY_DATA.book2) return;
 
   const categories = ["ALL", ...new Set(SIDIBAY_DATA.book2.map((p) => p.category))];
 
@@ -296,9 +299,8 @@ function renderBook2(selectedCategory) {
   container.innerHTML = filtered
     .map((proj) => {
       const originalIndex = SIDIBAY_DATA.book2.findIndex((p) => p.id === proj.id);
-      const subject = encodeURIComponent(`Project Inquiry: ${proj.id} — ${proj.title}`);
       return `
-        <article class="glass-card">
+        <article class="open-item reveal-up">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
               <span class="card-id">${proj.id} • ${proj.modelCode}</span>
@@ -311,29 +313,16 @@ function renderBook2(selectedCategory) {
             <button type="button" class="btn btn-primary btn-sm" onclick="openBook2Modal(${originalIndex})">
               Inspect Specs →
             </button>
-            <a href="mailto:osmansidibay6@://gmail.com{subject}" class="btn btn-secondary btn-sm">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openInquiryModal('${proj.id}', '${proj.title.replace(/'/g, "\\'")}')">
               Inquire
-            </a>
+            </button>
           </div>
         </article>
       `;
     })
     .join("");
 }
-
 let book3CurrentStatus = "ALL";
-
-function getBook3StatusBadge(status) {
-  const clean = (status || "UNDER INVESTIGATION").toUpperCase();
-  const colors = {
-    "IMPROVED": "background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.42);",
-    "RETESTING": "background:rgba(0,229,255,0.14); color:var(--cyan); border:1px solid rgba(0,229,255,0.42);",
-    "UNDER INVESTIGATION": "background:rgba(30,144,255,0.16); color:#6bb8ff; border:1px solid rgba(30,144,255,0.42);",
-    "UNRESOLVED": "background:rgba(200,212,230,0.12); color:var(--text-silver); border:1px solid rgba(200,212,230,0.32);"
-  };
-  const style = colors[clean] || colors["UNDER INVESTIGATION"];
-  return `<span class="status-badge" style="${style}">${clean}</span>`;
-}
 
 function renderBook3(selectedStatus) {
   if (selectedStatus) book3CurrentStatus = selectedStatus;
@@ -348,7 +337,7 @@ function renderBook3(selectedStatus) {
         (st) => `
         <button type="button" class="btn btn-sm ${st === book3CurrentStatus ? "btn-primary" : "btn-secondary"}"
           onclick="renderBook3('${st}')">
-          ${st === "ALL" ? "All Records" : st}
+          ${st === "ALL" ? "All" : st}
         </button>
       `
       )
@@ -361,7 +350,7 @@ function renderBook3(selectedStatus) {
       : SIDIBAY_DATA.book3.filter((item) => item.status.toUpperCase() === book3CurrentStatus);
 
   if (filtered.length === 0) {
-    container.innerHTML = `<p style="color:var(--text-silver); grid-column:1/-1;">No records currently logged under "${book3CurrentStatus}".</p>`;
+    container.innerHTML = `<p style="color:var(--text-silver);">No records currently logged under "${book3CurrentStatus}".</p>`;
     return;
   }
 
@@ -369,14 +358,13 @@ function renderBook3(selectedStatus) {
     .map((item) => {
       const originalIndex = SIDIBAY_DATA.book3.findIndex((x) => x.id === item.id);
       return `
-        <article class="glass-card">
+        <article class="open-item reveal-up">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
               <span class="card-id">${item.id} • ${item.category}</span>
               ${getBook3StatusBadge(item.status)}
             </div>
             <h3 class="card-title">${item.title}</h3>
-            <p style="font-size:0.78rem; color:var(--cyan); font-family:var(--font-mono); margin-bottom:0.5rem;">${item.project}</p>
             <p class="card-text">${item.problem}</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="openBook3Modal(${originalIndex})">
@@ -388,55 +376,16 @@ function renderBook3(selectedStatus) {
     .join("");
 }
 
-window.openBook3Modal = function(idx) {
-  const f = SIDIBAY_DATA.book3[idx];
-  if (!f) return;
-
-  showModal(
-    `${f.id} • ${f.category}`,
-    f.title,
-    `
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.1rem;">
-        <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--cyan);">${f.project}</span>
-        ${getBook3StatusBadge(f.status)}
-      </div>
-
-      ${
-        f.photo
-          ? `<div style="margin-bottom:1.1rem;">
-               <img src="${f.photo}" alt="${f.title}" style="width:100%; max-height:240px; object-fit:cover; border-radius:10px; border:1px solid rgba(0,229,255,0.3);" />
-             </div>`
-          : ""
-      }
-
-      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem; margin-bottom:0.85rem;">
-        <p style="margin-bottom:0.6rem;"><strong style="color:var(--cyan);">1. Problem Description:</strong> ${f.problem}</p>
-        <p style="margin-bottom:0;"><strong style="color:var(--cyan);">2. Cause &amp; Investigation:</strong> ${f.cause}</p>
-      </div>
-
-      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem; margin-bottom:0.85rem;">
-        <p style="margin-bottom:0.6rem;"><strong style="color:#6ee7b7;">3. Solution Applied:</strong> ${f.action}</p>
-        <p style="margin-bottom:0;"><strong style="color:#6ee7b7;">4. Before &amp; After Design Evolution:</strong> ${f.improvement || "Iterative revision documented."}</p>
-      </div>
-
-      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.9rem 1rem;">
-        <p style="margin-bottom:0.6rem;"><strong style="color:#fff;">5. Testing &amp; Final Outcome:</strong> ${f.outcome || "Ongoing verification."}</p>
-        <p style="margin-bottom:0;"><strong style="color:#fff;">6. Lesson Learned:</strong> ${f.lesson}</p>
-      </div>
-    `
-  );
-};
-
 function renderBook4() {
   const container = document.getElementById("book4Container");
-  if (!container) return;
+  if (!container || !SIDIBAY_DATA.book4) return;
 
   container.innerHTML = SIDIBAY_DATA.book4
     .map(
       (idea, idx) => `
-      <article class="glass-card">
+      <article class="open-item reveal-up">
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
             <span class="card-id">${idea.id} • ${idea.date}</span>
             ${getStatusBadge(idea.status)}
           </div>
@@ -454,35 +403,47 @@ function renderBook4() {
 
 function renderGallery() {
   const container = document.getElementById("galleryContainer");
-  if (!container) return;
+  if (!container || !SIDIBAY_DATA.gallery) return;
 
   container.innerHTML = SIDIBAY_DATA.gallery
     .map(
       (g) => `
-      <article class="glass-card" style="padding: 1rem;">
+      <article class="open-item" style="padding: 1rem; cursor: pointer;" onclick="enlargeGalleryPhoto('${g.image}', '${g.title.replace(/'/g, "\\'")}', '${g.caption.replace(/'/g, "\\'")}')">
         <img src="${g.image}" alt="${g.title}" loading="lazy"
           onerror="this.src='assets/images/logo.png'"
-          style="width:100%; height:200px; object-fit:cover; border-radius:10px; margin-bottom:1rem; border:1px solid rgba(0,229,255,0.2);" />
+          style="width:100%; height:220px; object-fit:cover; border-radius:10px; margin-bottom:1rem; border:1px solid rgba(0,229,255,0.25);" />
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
           <span class="card-id">${g.category}</span>
           ${getStatusBadge(g.status)}
         </div>
         <h3 class="card-title" style="font-size:1.05rem;">${g.title}</h3>
-        <p class="card-text" style="margin-bottom:0;">${g.caption}</p>
+        <p class="card-text" style="margin-bottom:0.4rem;">${g.caption}</p>
+        <span style="font-size:0.75rem; color:var(--cyan); font-family:var(--font-mono);">Click to inspect full image ↗</span>
       </article>
     `
     )
     .join("");
 }
 
+window.enlargeGalleryPhoto = function(src, title, caption) {
+  showModal(
+    "SIDIBAY VISUAL DOCUMENTATION",
+    title,
+    `
+      <img src="${src}" alt="${title}" style="width:100%; max-height:68vh; object-fit:contain; border-radius:12px; border:1px solid rgba(0,229,255,0.3); background:#040914; margin-bottom:1rem;" />
+      <p style="color:var(--text-silver); margin:0;">${caption}</p>
+    `
+  );
+};
+
 function renderActivity() {
   const container = document.getElementById("activityContainer");
-  if (!container) return;
+  if (!container || !SIDIBAY_DATA.activity) return;
 
   container.innerHTML = SIDIBAY_DATA.activity
     .map(
       (act) => `
-      <article class="glass-card">
+      <article class="open-item reveal-up">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
             <span class="card-id">${act.updated}</span>
@@ -498,7 +459,7 @@ function renderActivity() {
     .join("");
 }
 /* --------------------------------------------------------------------------
-   6. TECHNICAL RECORD MODAL & BRUSHED-SILVER IDENTIFICATION PLATES
+   7. TECHNICAL RECORD MODAL & SMART EMAIL INQUIRY MODAL
    -------------------------------------------------------------------------- */
 function initModalControls() {
   const modal = document.getElementById("recordModal");
@@ -520,6 +481,33 @@ function showModal(eyebrow, title, htmlContent) {
   document.getElementById("modalBody").innerHTML = htmlContent;
   document.getElementById("recordModal").classList.add("open");
 }
+
+window.openInquiryModal = function(projectId, projectTitle) {
+  const subjectText = projectId
+    ? `Project Inquiry: ${projectId} — ${projectTitle}`
+    : "Inquiry for SIDIBAY Engineering & Robotics";
+  const encodedSub = encodeURIComponent(subjectText);
+  const gmailUrl = `https://google.com{encodedSub}`;
+  const mailtoUrl = `mailto:osmansidibay6@https://gmail.com{encodedSub}`;
+
+  showModal(
+    projectId ? `PROJECT INQUIRY • ${projectId}` : "DIRECT COMMUNICATION",
+    projectTitle || "Connect with SIDIBAY Engineering & Robotics",
+    `
+      <p style="margin-bottom:1rem; color:var(--text-silver);">
+        Choose how you would like to send your message to <strong style="color:#fff;">osmansidibay6@gmail.com</strong>:
+      </p>
+      <div style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.25); border-radius:10px; padding:0.85rem 1rem; margin-bottom:1.25rem; font-family:var(--font-mono); font-size:0.82rem;">
+        <span style="color:var(--cyan);">SUBJECT:</span> ${subjectText}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+        <a href="${gmailUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open in Gmail (Web) ↗</a>
+        <a href="${mailtoUrl}" class="btn btn-secondary btn-sm">Default Mail App</a>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('osmansidibay6@gmail.com'); this.textContent='✓ Copied Email!';">Copy Email Address</button>
+      </div>
+    `
+  );
+};
 
 window.switchBook2Tab = function(tabName) {
   document.querySelectorAll(".b2-tab-panel").forEach((el) => {
@@ -546,8 +534,6 @@ function openBook2Modal(idx) {
     })
     .join("");
 
-  const subject = encodeURIComponent(`Project Collaboration / Inquiry: ${p.id} — ${p.title}`);
-
   showModal(
     `BOOK 2 • ${p.category}`,
     p.title,
@@ -562,7 +548,7 @@ function openBook2Modal(idx) {
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.1rem; border-bottom:1px solid rgba(200,212,230,0.2); padding-bottom:0.75rem;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('${p.id}', '${p.title.replace(/'/g, "\\'")}')">Inquire / Collaborate on ${p.id} →</button>
+        <button type="button" class="btn btn-primary btn-sm b2-tab-btn" data-tab="overview" onclick="switchBook2Tab('overview')">Overview</button>
         <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="engineering" onclick="switchBook2Tab('engineering')">Mechanical &amp; Electronics</button>
         <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="testing" onclick="switchBook2Tab('testing')">Testing &amp; Safety</button>
         <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="costing" onclick="switchBook2Tab('costing')">Costing &amp; Inquiry</button>
@@ -586,12 +572,11 @@ function openBook2Modal(idx) {
 
       <div class="b2-tab-panel" data-tab="costing" style="display:none;">
         <p style="margin-bottom:1rem;"><strong style="color:#fff;">Costing &amp; Sourcing:</strong> ${p.costing || "Component BOM and estimated costs to be logged prior to procurement."}</p>
-        <a href="mailto:osmansidibay6@://gmail.com{subject}" class="btn btn-primary btn-sm">Inquire / Collaborate on ${p.id} →</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('${p.id}', '${p.title.replace(/'/g, "\\'")}')">Inquire / Collaborate on ${p.id} →</button>
       </div>
     `
   );
 }
-
 window.openBook3Modal = function(idx) {
   const f = SIDIBAY_DATA.book3[idx];
   if (!f) return;
@@ -633,6 +618,8 @@ window.openBook3Modal = function(idx) {
 
 function openBook4Modal(idx) {
   const idea = SIDIBAY_DATA.book4[idx];
+  if (!idea) return;
+
   showModal(
     `${idea.id} • RECORDED ${idea.date}`,
     idea.title,
@@ -644,9 +631,8 @@ function openBook4Modal(idx) {
     `
   );
 }
-
 /* --------------------------------------------------------------------------
-   7. SLIDING FOCUS WORDS IN HERO SECTION
+   8. SLIDING FOCUS WORDS IN HERO SECTION
    -------------------------------------------------------------------------- */
 function initSlidingWords() {
   const el = document.getElementById("slidingWord");
@@ -655,9 +641,9 @@ function initSlidingWords() {
   const words = [
     "Mechanical Engineering",
     "Robotics & Automation",
-    "Arduino & Systems",
+    "Arduino & Embedded Systems",
     "Hydraulic Mechanisms",
-    "Scientific Experiments",
+    "Scientific Experimentation",
     "Prototype Development"
   ];
   let index = 0;
@@ -673,7 +659,7 @@ function initSlidingWords() {
 }
 
 /* --------------------------------------------------------------------------
-   8. SUBTLE SLOW-DRIFTING DUST PARTICLES
+   9. SUBTLE SLOW-DRIFTING DUST PARTICLES
    -------------------------------------------------------------------------- */
 function initDustParticles() {
   const canvas = document.getElementById("dustCanvas");
@@ -716,33 +702,18 @@ function initDustParticles() {
   }
   animate();
 }
-
 /* --------------------------------------------------------------------------
-   9. LIVE PAGE ASSEMBLY, TIMELINE CONNECTORS & SCROLL CHOREOGRAPHY
+   10. SMOOTH SCROLL REVEAL & TIMELINE CHOREOGRAPHY
    -------------------------------------------------------------------------- */
-function initLiveRevealChoreography() {
+function initScrollReveal() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const sections = Array.from(document.querySelectorAll("main section"));
-  sections.forEach((sec, index) => {
-    if (sec.id !== "home") sec.classList.add("reveal-section");
-
-    if (index < sections.length - 1 && !sec.nextElementSibling?.classList.contains("section-connector")) {
-      const connector = document.createElement("div");
-      connector.className = "section-connector reveal-card";
-      connector.setAttribute("aria-hidden", "true");
-      connector.innerHTML = `<span class="connector-node"></span><span class="connector-stem"></span>`;
-      sec.insertAdjacentElement("afterend", connector);
-    }
+  const revealItems = document.querySelectorAll(".reveal-up");
+  revealItems.forEach((el, idx) => {
+    el.style.transitionDelay = `${(idx % 4) * 65}ms`;
   });
 
-  const cards = document.querySelectorAll(".glass-card, .section-connector");
-  cards.forEach((card, idx) => {
-    card.classList.add("reveal-card");
-    card.style.transitionDelay = `${(idx % 4) * 75}ms`;
-  });
-
-  const cardObserver = new IntersectionObserver(
+  const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -752,21 +723,8 @@ function initLiveRevealChoreography() {
         }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -25px 0px" }
   );
-  cards.forEach((c) => cardObserver.observe(c));
 
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        } else if (entry.target.id !== "home") {
-          entry.target.classList.remove("is-visible");
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-  sections.forEach((sec) => sectionObserver.observe(sec));
+  revealItems.forEach((item) => observer.observe(item));
 }
