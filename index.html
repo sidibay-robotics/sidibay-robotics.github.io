@@ -6,20 +6,18 @@
   <title>SIDIBAY Engineering &amp; Robotics | DESIGN • BUILD • INNOVATE</title>
   <meta name="description" content="Personal engineering portfolio and living digital archive of Osman Sidibay — documenting science experiments, mechanical designs, robotics, failures, and future innovations." />
 
-  <!-- Custom SIDIBAY Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
   <link rel="apple-touch-icon" href="assets/images/logo.png" />
 
-  <!-- Clean Modern Fonts -->
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://googleapis.com" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
 
-  <!-- LAYERED ENGINEERING BACKGROUND SLIDESHOW -->
+  <!-- CONTINUOUS FULL-PAGE ENGINEERING BACKGROUND SLIDESHOW -->
   <div class="bg-slideshow" aria-hidden="true">
     <div class="bg-slide bg-slide-1"></div>
     <div class="bg-slide bg-slide-2"></div>
@@ -31,7 +29,7 @@
 
   <!-- CINEMATIC STARTUP SCREEN (~6 SECONDS) -->
   <div id="introScreen" class="intro-screen" role="dialog" aria-label="SIDIBAY Engineering Startup Introduction">
-    <div class="intro-panel">
+    <div class="intro-open-content">
       <img src="assets/images/logo.png" alt="SIDIBAY Engineering & Robotics Logo" class="intro-logo" />
 
       <div class="intro-icons" aria-hidden="true">
@@ -59,7 +57,7 @@
     </div>
   </div>
 
-  <!-- STICKY NAVIGATION BAR -->
+  <!-- LONG FLOATING PILL NAVIGATION BAR -->
   <header class="navbar">
     <nav class="nav-container" aria-label="Main Navigation">
       <a href="#home" class="brand">
@@ -76,11 +74,10 @@
 
       <ul id="navLinks" class="nav-links">
         <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#book-1" class="nav-link">Book 1: Science</a></li>
-        <li><a href="#book-2" class="nav-link">Book 2: Projects</a></li>
-        <li><a href="#book-3" class="nav-link">Book 3: Failures</a></li>
-        <li><a href="#book-4" class="nav-link">Book 4: Ideas</a></li>
-        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#book-1" class="nav-link">Book 1</a></li>
+        <li><a href="#book-2" class="nav-link">Book 2</a></li>
+        <li><a href="#books-3-4" class="nav-link">Books 3 &amp; 4</a></li>
+        <li><a href="#gallery-portal" class="nav-link">Gallery</a></li>
         <li><a href="#activity" class="nav-link">Activity</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -88,261 +85,244 @@
     </nav>
   </header>
 
-  <!-- CONTINUOUS SCROLLING PORTFOLIO -->
+  <!-- CONTINUOUS OPEN-AIR PORTFOLIO -->
   <main>
 
-    <!-- SECTION 1: HOME -->
-    <section id="home" class="section">
-      <div class="section-header">
+    <!-- 1. HOME (DIRECTLY ON MAIN BACKGROUND, NO LARGE CONTAINER) -->
+    <section id="home" class="open-section hero-open">
+      <div class="hero-content">
         <span class="section-eyebrow">DESIGN • BUILD • INNOVATE</span>
-        <h1 class="section-title">WELCOME TO SIDIBAY ENGINEERING &amp; ROBOTICS</h1>
+        <h1 class="hero-title">WELCOME TO SIDIBAY ENGINEERING &amp; ROBOTICS</h1>
+
         <div class="sliding-words-bar">
           <span class="sliding-label">ACTIVE FOCUS //</span>
           <span id="slidingWord" class="sliding-word">Mechanical Engineering</span>
         </div>
-        <div class="section-desc">
-          <p style="margin-bottom: 0.85rem;">Hello and welcome! This is my little corner of the engineering world, where curiosity meets creativity and ideas begin to take shape.</p>
-          <p style="margin-bottom: 0.85rem;">Here, I share my science experiments, engineering projects, discoveries, designs, and even the challenges I encounter along the way. Some projects are complete, some are still in progress, and others are simply ideas waiting for their turn.</p>
+
+        <div class="hero-desc">
+          <p style="margin-bottom: 0.9rem;">Hello and welcome! This is my little corner of the engineering world, where curiosity meets creativity and ideas begin to take shape.</p>
+          <p style="margin-bottom: 0.9rem;">Here, I share my science experiments, engineering projects, discoveries, designs, and even the challenges I encounter along the way. Some projects are complete, some are still in progress, and others are simply ideas waiting for their turn.</p>
           <p>I’m learning, experimenting and improving one step at a time. There’s plenty more to explore, so let’s discover, learn and build together!</p>
         </div>
 
-        <div class="btn-group">
+        <div class="btn-group" style="justify-content: center;">
           <a href="#book-1" class="btn btn-primary">Explore My Work ↓</a>
           <a href="#about" class="btn btn-secondary">About the Journey</a>
         </div>
       </div>
 
-      <!-- Four Archive Books Overview -->
-      <div class="grid-4">
-        <article class="glass-card">
-          <div>
-            <span class="card-id">BOOK 01</span>
-            <h2 class="card-title">Science Experiments</h2>
-            <p class="card-text">Structured scientific investigations containing aims, theories, materials, procedures, observations, and conclusions.</p>
-          </div>
+      <!-- Open Four-Book Index Strip -->
+      <div class="open-grid-4" style="margin-top: 3.5rem;">
+        <div class="open-item reveal-up">
+          <span class="card-id">BOOK 01</span>
+          <h2 class="card-title">Science Experiments</h2>
+          <p class="card-text">Structured scientific investigations containing aims, theories, materials, procedures, observations, and conclusions.</p>
           <a href="#book-1" class="btn btn-secondary btn-sm">Open Book 01 →</a>
-        </article>
+        </div>
 
-        <article class="glass-card">
-          <div>
-            <span class="card-id">BOOK 02</span>
-            <h2 class="card-title">Engineering Projects</h2>
-            <p class="card-text">Mechanical designs, robotics, Arduino electronics, hydraulic mechanisms, technical drawings, and prototype development.</p>
-          </div>
+        <div class="open-item reveal-up">
+          <span class="card-id">BOOK 02</span>
+          <h2 class="card-title">Engineering Projects</h2>
+          <p class="card-text">Mechanical designs, robotics, Arduino electronics, hydraulic mechanisms, technical drawings, and prototype development.</p>
           <a href="#book-2" class="btn btn-secondary btn-sm">Open Book 02 →</a>
-        </article>
+        </div>
 
-        <article class="glass-card">
-          <div>
-            <span class="card-id">BOOK 03</span>
-            <h2 class="card-title">Failures &amp; Improvements</h2>
-            <p class="card-text">Honest records of failed experiments, broken prototypes, troubleshooting, design flaws, and lessons learned.</p>
-          </div>
-          <a href="#book-3" class="btn btn-secondary btn-sm">Open Book 03 →</a>
-        </article>
+        <div class="open-item reveal-up">
+          <span class="card-id">BOOK 03</span>
+          <h2 class="card-title">Failures &amp; Improvements</h2>
+          <p class="card-text">Honest records of failed experiments, broken prototypes, troubleshooting, design flaws, and lessons learned.</p>
+          <a href="#books-3-4" class="btn btn-secondary btn-sm">Open Book 03 →</a>
+        </div>
 
-        <article class="glass-card">
-          <div>
-            <span class="card-id">BOOK 04</span>
-            <h2 class="card-title">Ideas &amp; Discoveries</h2>
-            <p class="card-text">Future invention concepts, research notes, sketches, discoveries, and solutions waiting to be developed.</p>
-          </div>
-          <a href="#book-4" class="btn btn-secondary btn-sm">Open Book 04 →</a>
-        </article>
+        <div class="open-item reveal-up">
+          <span class="card-id">BOOK 04</span>
+          <h2 class="card-title">Ideas &amp; Discoveries</h2>
+          <p class="card-text">Future invention concepts, research notes, sketches, discoveries, and solutions waiting to be developed.</p>
+          <a href="#books-3-4" class="btn btn-secondary btn-sm">Open Book 04 →</a>
+        </div>
       </div>
     </section>
 
-      <!-- SECTION 2: BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO -->
-    <section id="book-1" class="section section-alt">
-      <div class="section-header" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.75rem; align-items:center;">
-        <div>
-          <span class="section-eyebrow">BOOK 01 • DIGITAL SCIENTIFIC ARCHIVE</span>
+    <div class="timeline-connector reveal-up" aria-hidden="true">
+      <span class="connector-node"></span>
+      <span class="connector-stem"></span>
+    </div>
+    <!-- 2. BOOK 1 — SCIENCE EXPERIMENT PORTFOLIO -->
+    <section id="book-1" class="open-section">
+      <div class="glow-heading-wrap reveal-up">
+        <span class="section-eyebrow" style="text-align:center;">BOOK 01 • DIGITAL SCIENTIFIC ARCHIVE</span>
+        <div class="glow-divider-heading">
+          <span class="glow-line glow-line-left"></span>
           <h2 class="section-title">Science Experiment Portfolio</h2>
-          <p class="section-desc" style="margin-bottom:1.25rem;">
-            A structured record of practical scientific investigations—documenting aims, underlying physical principles, apparatus, procedures, real observations, and visual evidence across Part 01 (Experiments 01–10), Part 02 (Experiments 11–25), and Future Archive (Experiment 26+).
-          </p>
-          <div class="btn-group" style="margin-top:0;">
-            <a href="#book1Catalogue" class="btn btn-primary btn-sm">Explore Experiments ↓</a>
-            <a href="#book1Library" class="btn btn-secondary btn-sm">Official PDF Library</a>
-          </div>
+          <span class="glow-line glow-line-right"></span>
         </div>
-
-        <!-- Book 1 Cover & Live Dynamic Statistics -->
-        <div class="glass-card" style="border-color: rgba(0,229,255,0.35);">
-          <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
-            <img src="assets/images/logo.png" alt="Book 01 Cover Emblem" style="width:54px; height:54px; object-fit:contain;" />
-            <div>
-              <span class="card-id">SIDIBAY ARCHIVE VOLUME 01</span>
-              <h3 class="card-title" style="margin:0.15rem 0 0; font-size:1.05rem;">Archive Overview &amp; Status</h3>
-            </div>
-          </div>
-          <div id="book1Stats" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.65rem; font-family:var(--font-mono); font-size:0.78rem;"></div>
-          <p id="book1LatestNote" style="font-size:0.78rem; color:var(--text-muted); margin-top:0.85rem; font-family:var(--font-mono);"></p>
-        </div>
+        <p class="section-desc" style="text-align:center; margin:0 auto;">A structured record of practical scientific investigations—documenting aims, underlying physical principles, apparatus, procedures, real observations, and visual evidence across Part 01 (Experiments 01–10), Part 02 (Experiments 11–25), and Future Archive (Experiment 26+).</p>
       </div>
 
-      <!-- Archive Parts Overview -->
-      <div class="grid-3" style="margin-bottom:2rem;">
-        <div class="glass-card" style="padding:1.1rem;">
-          <span class="card-id">PART 01 • EXP 01–10</span>
-          <h3 class="card-title" style="font-size:1rem;">Foundations of Scientific Experiments</h3>
-          <p class="card-text" style="margin-bottom:0; font-size:0.85rem;">Optics, refraction, infrared detection, electrostatics, electromagnetism, and magnetic fields.</p>
-        </div>
-        <div class="glass-card" style="padding:1.1rem;">
-          <span class="card-id">PART 02 • EXP 11–25</span>
-          <h3 class="card-title" style="font-size:1rem;">Advanced Scientific Investigations</h3>
-          <p class="card-text" style="margin-bottom:0; font-size:0.85rem;">Atomic models, wave interference, photoelectric effect, optical instruments, and fluid hydraulics.</p>
-        </div>
-        <div class="glass-card" style="padding:1.1rem;">
-          <span class="card-id">FUTURE ARCHIVE • EXP 26+</span>
-          <h3 class="card-title" style="font-size:1rem;">Continuing Scientific Exploration</h3>
-          <p class="card-text" style="margin-bottom:0; font-size:0.85rem;">Upcoming sensor characterization, instrumentation accuracy, and applied physics studies.</p>
-        </div>
-      </div>
+      <!-- Open Archive Stats & Overview -->
+      <div id="book1Stats" class="open-stats-row reveal-up"></div>
+      <p id="book1LatestNote" class="reveal-up" style="text-align:center; font-family:var(--font-mono); font-size:0.78rem; color:var(--cyan); margin-bottom:2.25rem;"></p>
 
-      <!-- Search, Part & Status Filters -->
-      <div id="book1Catalogue" style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
-        <div id="book1PartFilters" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
-          <select id="book1StatusFilter" aria-label="Filter by Status" style="background:rgba(6,15,34,0.8); color:#fff; border:1px solid rgba(0,229,255,0.3); border-radius:8px; padding:0.48rem 0.75rem; font-family:var(--font-mono); font-size:0.78rem;">
-            <option value="ALL">Status: All</option>
-            <option value="COMPLETED">Completed</option>
-            <option value="IN PROGRESS">In Progress</option>
-            <option value="PLANNED">Planned</option>
-          </select>
-          <input type="search" id="book1SearchInput" placeholder="Search Exp # or title..." aria-label="Search Experiments"
-            style="background:rgba(6,15,34,0.8); color:#fff; border:1px solid rgba(0,229,255,0.3); border-radius:8px; padding:0.48rem 0.85rem; font-size:0.85rem; min-width:210px;" />
-        </div>
-      </div>
-
-      <!-- Experiment Catalogue Grid -->
-      <div id="book1Container" class="grid-3"></div>
-
-      <!-- Scientific Photography Strip -->
-      <div style="margin-top:2.5rem;">
-        <span class="section-eyebrow">VISUAL EVIDENCE</span>
-        <h3 class="card-title" style="font-size:1.25rem; margin-bottom:0.85rem;">Scientific Photography Gallery</h3>
-        <div id="book1PhotoGallery" class="grid-4"></div>
-      </div>
+      <!-- Part 1, Part 2, Part 3 Open Items -->
+      <div id="book1Container" class="open-grid-3"></div>
 
       <!-- Official Book 1 Document Library -->
-      <div id="book1Library" style="margin-top:2.5rem;">
-        <span class="section-eyebrow">OFFICIAL ARCHIVE PDFs</span>
-        <h3 class="card-title" style="font-size:1.25rem; margin-bottom:0.85rem;">Archive Document Library</h3>
-        <div class="grid-3">
-          <article class="glass-card">
-            <div>
-              <span class="card-id">PDF VOLUME 01 • PART 01</span>
-              <h4 class="card-title" style="font-size:1rem;">Book_1_Science_Experiment_Portfolio.pdf</h4>
-              <p class="card-text" style="font-size:0.85rem;">Official compiled record covering Part 01 foundational science experiments.</p>
-            </div>
+      <div id="book1Library" class="reveal-up" style="margin-top: 3rem;">
+        <h3 style="text-align:center; font-family:var(--font-mono); font-size:0.85rem; letter-spacing:0.18em; color:var(--cyan); margin-bottom:1.25rem;">OFFICIAL ARCHIVE PDF LIBRARY</h3>
+        <div class="open-grid-2">
+          <div class="open-item">
+            <span class="card-id">PDF VOLUME 01 • PART 01</span>
+            <h4 class="card-title" style="font-size:1rem;">Book_1_Science_Experiment_Portfolio.pdf</h4>
+            <p class="card-text" style="font-size:0.88rem;">Official compiled record covering Part 01 foundational science experiments (01–10).</p>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <a href="assets/pdfs/Book_1_Science_Experiment_Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View PDF</a>
               <a href="assets/pdfs/Book_1_Science_Experiment_Portfolio.pdf" download="Book_1_Science_Experiment_Portfolio.pdf" class="btn btn-secondary btn-sm">Download PDF</a>
             </div>
-          </article>
+          </div>
 
-          <article class="glass-card">
-            <div>
-              <span class="card-id">PDF VOLUME 01 • PART 02</span>
-              <h4 class="card-title" style="font-size:1rem;">Book_1_Part_2_Science_Experiment_Portfolio.pdf</h4>
-              <p class="card-text" style="font-size:0.85rem;">Official compiled record covering Part 02 advanced scientific investigations.</p>
-            </div>
+          <div class="open-item">
+            <span class="card-id">PDF VOLUME 01 • PART 02</span>
+            <h4 class="card-title" style="font-size:1rem;">Book_1_Part_2_Science_Experiment_Portfolio.pdf</h4>
+            <p class="card-text" style="font-size:0.88rem;">Official compiled record covering Part 02 advanced scientific investigations (11–25).</p>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <a href="assets/pdfs/Book_1_Part_2_Science_Experiment_Portfolio.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View PDF</a>
               <a href="assets/pdfs/Book_1_Part_2_Science_Experiment_Portfolio.pdf" download="Book_1_Part_2_Science_Experiment_Portfolio.pdf" class="btn btn-secondary btn-sm">Download PDF</a>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: BOOK 2 — ENGINEERING DESIGN & PRODUCT DEVELOPMENT -->
-    <section id="book-2" class="section">
-      <div class="section-header">
-        <span class="section-eyebrow">ARCHIVE VOLUME 02</span>
-        <h2 class="section-title">Book 2: Engineering Design &amp; Product Development Archive</h2>
-        <p class="section-desc">Mechanical designs, robotics, Arduino systems, hydraulic mechanisms, and the 29 catalogued engineering concepts (SE-001 through SE-029), tracked transparently across their true development lifecycle.</p>
-      </div>
-      <div id="book2Filters" class="btn-group" style="margin-top: 0; margin-bottom: 1.5rem;"></div>
-      <div id="book2Container" class="grid-3"></div>
-    </section>
-
-        <!-- SECTION 4: BOOK 3 — FAILURES, CHALLENGES & IMPROVEMENTS -->
-    <section id="book-3" class="section section-alt">
-      <div class="section-header">
-        <span class="section-eyebrow">ARCHIVE VOLUME 03 • ENGINEERING PROBLEM-SOLVING ARCHIVE</span>
-        <h2 class="section-title">Book 3: Failures, Challenges &amp; Improvements</h2>
-        <p class="section-desc" style="margin-bottom:1rem;">Honest records of mechanical failures, wiring issues, power problems, and iterative design revisions. <strong style="color:var(--cyan);">Core Principle: Every challenge is an opportunity to understand, improve and innovate.</strong></p>
-
-        <!-- 5-Stage Engineering Problem-Solving Workflow -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.65rem; margin-top:1.25rem;">
-          <div style="background:rgba(4,10,24,0.55); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.75rem;">
-            <span class="card-id">01 • IDENTIFY</span>
-            <div style="color:#fff; font-weight:700; font-size:0.88rem;">Challenges &amp; Failures</div>
-          </div>
-          <div style="background:rgba(4,10,24,0.55); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.75rem;">
-            <span class="card-id">02 • DIAGNOSE</span>
-            <div style="color:#fff; font-weight:700; font-size:0.88rem;">Problem Analysis</div>
-          </div>
-          <div style="background:rgba(4,10,24,0.55); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.75rem;">
-            <span class="card-id">03 • RESOLVE</span>
-            <div style="color:#fff; font-weight:700; font-size:0.88rem;">Solutions &amp; Corrections</div>
-          </div>
-          <div style="background:rgba(4,10,24,0.55); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.75rem;">
-            <span class="card-id">04 • EVOLVE</span>
-            <div style="color:#fff; font-weight:700; font-size:0.88rem;">Design Improvements</div>
-          </div>
-          <div style="background:rgba(4,10,24,0.55); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.75rem;">
-            <span class="card-id">05 • PRESERVE</span>
-            <div style="color:#fff; font-weight:700; font-size:0.88rem;">Lessons Learned</div>
           </div>
         </div>
       </div>
-
-      <!-- Status Filter Bar -->
-      <div id="book3Filters" class="btn-group" style="margin-top:0; margin-bottom:1.5rem;"></div>
-
-      <!-- Troubleshooting Records Grid -->
-      <div id="book3Container" class="grid-3"></div>
     </section>
 
-    <!-- SECTION 5: BOOK 4 — IDEAS & DISCOVERIES -->
-    <section id="book-4" class="section">
-      <div class="section-header">
-        <span class="section-eyebrow">ARCHIVE VOLUME 04</span>
-        <h2 class="section-title">Book 4: Ideas &amp; Discoveries</h2>
-        <p class="section-desc">A living notebook of future invention concepts, engineering principles, sketches, and research notes waiting for materials and development.</p>
+    <div class="timeline-connector reveal-up" aria-hidden="true">
+      <span class="connector-node"></span>
+      <span class="connector-stem"></span>
+    </div>
+
+    <!-- 3. BOOK 2 — ENGINEERING DESIGN & PRODUCT DEVELOPMENT -->
+    <section id="book-2" class="open-section">
+      <div class="glow-heading-wrap reveal-up">
+        <span class="section-eyebrow" style="text-align:center;">ARCHIVE VOLUME 02</span>
+        <div class="glow-divider-heading">
+          <span class="glow-line glow-line-left"></span>
+          <h2 class="section-title">Engineering Design &amp; Product Development</h2>
+          <span class="glow-line glow-line-right"></span>
+        </div>
+        <p class="section-desc" style="text-align:center; margin:0 auto;">Mechanical designs, robotics, Arduino systems, hydraulic mechanisms, and the 29 catalogued engineering concepts (SE-001 through SE-029), tracked transparently across their true development lifecycle.</p>
       </div>
-      <div id="book4Container" class="grid-3"></div>
+
+      <div id="book2Filters" class="btn-group reveal-up" style="justify-content:center; margin-top: 0; margin-bottom: 2rem;"></div>
+      <div id="book2Container" class="open-grid-3"></div>
     </section>
 
-    <!-- SECTION 6: FEATURED PROJECTS & ENGINEERING GALLERY -->
-    <section id="gallery" class="section section-alt">
-      <div class="section-header">
-        <span class="section-eyebrow">VISUAL DOCUMENTATION</span>
-        <h2 class="section-title">Featured Projects &amp; Engineering Gallery</h2>
-        <p class="section-desc">Photographs, sketches, technical layouts, and workshop documentation from active and completed builds.</p>
+    <div class="timeline-connector reveal-up" aria-hidden="true">
+      <span class="connector-node"></span>
+      <span class="connector-stem"></span>
+    </div>
+
+    <!-- 4. BOOK 3 & BOOK 4 SIDE-BY-SIDE SPLIT WITH GLOWING BROKEN DIVIDER -->
+    <section id="books-3-4" class="open-section">
+      <div class="split-books-grid">
+
+        <!-- LEFT SIDE: BOOK 3 -->
+        <div id="book-3" class="split-book-col reveal-up">
+          <div class="glow-heading-wrap">
+            <span class="section-eyebrow" style="text-align:center;">ARCHIVE VOLUME 03</span>
+            <div class="glow-divider-heading">
+              <span class="glow-line glow-line-left"></span>
+              <h2 class="section-title" style="font-size: clamp(1.35rem, 2.4vw, 1.85rem);">Book 3: Failures &amp; Improvements</h2>
+              <span class="glow-line glow-line-right"></span>
+            </div>
+            <p class="section-desc" style="text-align:center; font-size:0.92rem; margin:0 auto 1.25rem;">Honest records of mechanical failures, wiring issues, power problems, and iterative design revisions. <strong style="color:var(--cyan);">Every challenge is an opportunity to understand, improve and innovate.</strong></p>
+          </div>
+          <div id="book3Filters" class="btn-group" style="justify-content:center; margin-top:0; margin-bottom:1.25rem;"></div>
+          <div id="book3Container" class="split-stack"></div>
+        </div>
+
+        <!-- CENTER: GLOWING VERTICAL BROKEN GLASS LINE + CENTER NODE -->
+        <div class="split-center-divider reveal-up" aria-hidden="true">
+          <span class="broken-line-top"></span>
+          <span class="center-diamond-node"></span>
+          <span class="broken-line-bottom"></span>
+        </div>
+
+        <!-- RIGHT SIDE: BOOK 4 -->
+        <div id="book-4" class="split-book-col reveal-up">
+          <div class="glow-heading-wrap">
+            <span class="section-eyebrow" style="text-align:center;">ARCHIVE VOLUME 04</span>
+            <div class="glow-divider-heading">
+              <span class="glow-line glow-line-left"></span>
+              <h2 class="section-title" style="font-size: clamp(1.35rem, 2.4vw, 1.85rem);">Book 4: Ideas &amp; Discoveries</h2>
+              <span class="glow-line glow-line-right"></span>
+            </div>
+            <p class="section-desc" style="text-align:center; font-size:0.92rem; margin:0 auto 1.25rem;">A living notebook of future invention concepts, engineering principles, sketches, and research notes waiting for materials and development.</p>
+          </div>
+          <div id="book4Container" class="split-stack"></div>
+        </div>
+
       </div>
-      <div id="galleryContainer" class="grid-3"></div>
     </section>
 
-    <!-- SECTION 7: LIVE ENGINEERING ACTIVITY -->
-    <section id="activity" class="section">
-      <div class="section-header">
-        <span class="section-eyebrow">ARCHIVE STATUS LOG</span>
-        <h2 class="section-title">SIDIBAY Engineering Activity</h2>
-        <p class="section-desc">Current development stages, recently updated archive records, and active focus areas across the studio.</p>
+    <div class="timeline-connector reveal-up" aria-hidden="true">
+      <span class="connector-node"></span>
+      <span class="connector-stem"></span>
+    </div>
+    <!-- 5. GALLERY PORTAL BUTTON (OPENS SEPARATE GALLERY EXPERIENCE) -->
+    <section id="gallery-portal" class="open-section reveal-up" style="text-align: center; padding-top: 2rem; padding-bottom: 2rem;">
+      <span class="section-eyebrow" style="text-align:center;">VISUAL DOCUMENTATION ARCHIVE</span>
+      <div class="glow-divider-heading">
+        <span class="glow-line glow-line-left"></span>
+        <h2 class="section-title">Engineering &amp; Workshop Gallery</h2>
+        <span class="glow-line glow-line-right"></span>
       </div>
-      <div id="activityContainer" class="grid-4"></div>
+      <p class="section-desc" style="text-align:center; margin:0 auto 1.75rem;">
+        Photographs, sketches, technical layouts, and workshop documentation from active builds and scientific investigations.
+      </p>
+      <button type="button" id="openGalleryBtn" class="btn btn-primary" style="padding: 0.9rem 2rem; font-size: 1rem;">
+        Open Engineering Gallery ↗
+      </button>
     </section>
 
-    <!-- SECTION 8: ABOUT ME -->
-    <section id="about" class="section section-alt">
-      <div class="about-grid">
-        <div>
-          <span class="section-eyebrow">BEHIND SIDIBAY</span>
+    <div class="timeline-connector reveal-up" aria-hidden="true">
+      <span class="connector-node"></span>
+      <span class="connector-stem"></span>
+    </div>
+
+    <!-- 6. ACTIVITY -->
+    <section id="activity" class="open-section">
+      <div class="glow-heading-wrap reveal-up">
+        <span class="section-eyebrow" style="text-align:center;">ARCHIVE STATUS LOG</span>
+        <div class="glow-divider-heading">
+          <span class="glow-line glow-line-left"></span>
+          <h2 class="section-title">SIDIBAY Engineering Activity</h2>
+          <span class="glow-line glow-line-right"></span>
+        </div>
+        <p class="section-desc" style="text-align:center; margin:0 auto;">Current development stages, recently updated archive records, and active focus areas across the studio.</p>
+      </div>
+      <div id="activityContainer" class="open-grid-4"></div>
+    </section>
+
+    <div class="timeline-connector reveal-up" aria-hidden="true">
+      <span class="connector-node"></span>
+      <span class="connector-stem"></span>
+    </div>
+
+    <!-- 7. ABOUT ME -->
+    <section id="about" class="open-section">
+      <div class="glow-heading-wrap reveal-up">
+        <span class="section-eyebrow" style="text-align:center;">BEHIND SIDIBAY</span>
+        <div class="glow-divider-heading">
+          <span class="glow-line glow-line-left"></span>
           <h2 class="section-title">About Me — Osman Sidibay</h2>
+          <span class="glow-line glow-line-right"></span>
+        </div>
+      </div>
+
+      <div class="about-open-grid reveal-up">
+        <div class="profile-frame">
+          <img src="assets/images/profile.jpg" alt="Osman Sidibay — Mechanical Engineering & Robotics" onerror="this.src='assets/images/logo.png'" />
+        </div>
+
+        <div>
           <p style="margin-bottom: 1rem;">SIDIBAY Engineering &amp; Robotics was created as my personal engineering portfolio and digital archive — a dedicated space to document, organise and share my journey into science, mechanical engineering, robotics and electronics.</p>
           <p style="margin-bottom: 1rem;">My interest goes beyond simply reading how machines work. I enjoy experimenting, sketching technical concepts, testing physical mechanisms and turning curiosity into practical working prototypes.</p>
           <p>Every project — whether a completed robot, a simple physics experiment, or a failed circuit — is recorded here to preserve what I learn and track my steady growth as an engineer and innovator.</p>
@@ -363,34 +343,53 @@
             <a href="#contact" class="btn btn-secondary">Let’s Talk</a>
           </div>
         </div>
-
-        <div class="profile-frame">
-          <img src="assets/images/profile.jpg" alt="Osman Sidibay — Mechanical Engineering & Robotics" onerror="this.src='assets/images/logo.png'" />
-        </div>
       </div>
     </section>
 
-            <!-- SECTION 9: CONTACT -->
-    <section id="contact" class="section">
-      <div class="section-header" style="text-align: center; max-width: 680px; margin: 0 auto;">
-        <span class="section-eyebrow">INITIATE COMMUNICATION</span>
-        <h2 class="section-title">LET’S CONNECT</h2>
-        <p class="section-desc" style="margin: 0 auto 1.5rem;">Have a question, an engineering idea, or an interest in my projects? I’d be happy to hear from you.</p>
+    <div class="timeline-connector reveal-up" aria-hidden="true">
+      <span class="connector-node"></span>
+      <span class="connector-stem"></span>
+    </div>
 
-        <div class="btn-group" style="justify-content: center;">
-          <button type="button" onclick="openInquiryModal('', 'Connect with SIDIBAY Engineering & Robotics')" class="btn btn-primary" id="letsTalkBtn">
-            LET’S TALK
-          </button>
-          <a href="mailto:osmansidibay6@gmail.com" class="btn btn-secondary" id="publicEmailLink">
-            osmansidibay6@gmail.com
-          </a>
-        </div>
+    <!-- 8. CONTACT -->
+    <section id="contact" class="open-section reveal-up" style="text-align: center; padding-bottom: 5rem;">
+      <span class="section-eyebrow" style="text-align:center;">INITIATE COMMUNICATION</span>
+      <div class="glow-divider-heading">
+        <span class="glow-line glow-line-left"></span>
+        <h2 class="section-title">LET’S CONNECT</h2>
+        <span class="glow-line glow-line-right"></span>
+      </div>
+      <p class="section-desc" style="text-align:center; margin: 0 auto 1.75rem;">Have a question, an engineering idea, or an interest in my projects? I’d be happy to hear from you.</p>
+
+      <div class="btn-group" style="justify-content: center;">
+        <button type="button" onclick="openInquiryModal('', 'Connect with SIDIBAY Engineering & Robotics')" class="btn btn-primary" id="letsTalkBtn">
+          LET’S TALK
+        </button>
+        <a href="mailto:osmansidibay6@gmail.com" class="btn btn-secondary" id="publicEmailLink">
+          osmansidibay6@gmail.com
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- TECHNICAL RECORD MODAL -->
+  <!-- DEDICATED FULL-SCREEN GALLERY EXPERIENCE -->
+  <div id="galleryExperience" class="gallery-overlay" role="dialog" aria-modal="true" aria-labelledby="galleryExpTitle">
+    <div class="gallery-overlay-bg" aria-hidden="true"></div>
+    <div class="gallery-overlay-inner">
+      <div class="gallery-overlay-header">
+        <div>
+          <span class="section-eyebrow">SIDIBAY VISUAL ARCHIVE</span>
+          <h2 id="galleryExpTitle" class="section-title" style="margin-bottom:0;">Featured Projects &amp; Engineering Gallery</h2>
+        </div>
+        <button type="button" id="closeGalleryBtn" class="btn btn-secondary btn-sm">✕ Back to Portfolio</button>
+      </div>
+      <p class="section-desc" style="margin-bottom:2rem;">Click any workshop photograph or technical diagram to inspect it in full detail.</p>
+      <div id="galleryContainer" class="open-grid-3"></div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL RECORD & LIGHTBOX MODAL -->
   <div id="recordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
@@ -415,7 +414,7 @@
     <p style="margin-top: 0.35rem;">Personal Engineering Portfolio &amp; Living Digital Archive</p>
   </footer>
 
-  <script src="data.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="data.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
