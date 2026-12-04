@@ -465,7 +465,7 @@ function openBook2Modal(idx) {
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.1rem; border-bottom:1px solid rgba(200,212,230,0.2); padding-bottom:0.75rem;">
-        <button type="button" class="btn btn-primary btn-sm b2-tab-btn" data-tab="overview" onclick="switchBook2Tab('overview')">Overview</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('${p.id}', '${p.title.replace(/'/g, "\\'")}')">Inquire / Collaborate on ${p.id} →</button>
         <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="engineering" onclick="switchBook2Tab('engineering')">Mechanical &amp; Electronics</button>
         <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="testing" onclick="switchBook2Tab('testing')">Testing &amp; Safety</button>
         <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="costing" onclick="switchBook2Tab('costing')">Costing &amp; Inquiry</button>
