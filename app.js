@@ -718,17 +718,25 @@ function initDustParticles() {
 }
 
 /* --------------------------------------------------------------------------
-   9. LIVE PAGE ASSEMBLY & BI-DIRECTIONAL SCROLL CHOREOGRAPHY
+   9. LIVE PAGE ASSEMBLY, TIMELINE CONNECTORS & SCROLL CHOREOGRAPHY
    -------------------------------------------------------------------------- */
 function initLiveRevealChoreography() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const sections = document.querySelectorAll("main section");
-  sections.forEach((sec) => {
+  const sections = Array.from(document.querySelectorAll("main section"));
+  sections.forEach((sec, index) => {
     if (sec.id !== "home") sec.classList.add("reveal-section");
+
+    if (index < sections.length - 1 && !sec.nextElementSibling?.classList.contains("section-connector")) {
+      const connector = document.createElement("div");
+      connector.className = "section-connector reveal-card";
+      connector.setAttribute("aria-hidden", "true");
+      connector.innerHTML = `<span class="connector-node"></span><span class="connector-stem"></span>`;
+      sec.insertAdjacentElement("afterend", connector);
+    }
   });
 
-  const cards = document.querySelectorAll(".glass-card");
+  const cards = document.querySelectorAll(".glass-card, .section-connector");
   cards.forEach((card, idx) => {
     card.classList.add("reveal-card");
     card.style.transitionDelay = `${(idx % 4) * 75}ms`;
