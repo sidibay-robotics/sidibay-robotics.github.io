@@ -133,7 +133,6 @@ function renderBook1() {
   const photoWrap = document.getElementById("book1PhotoGallery");
   if (!container || !SIDIBAY_DATA.book1) return;
 
-  // Count experiments across all parts
   const allInner = SIDIBAY_DATA.book1.flatMap((p) => p.experiments || []);
   const total = allInner.length;
   const completed = allInner.filter((e) => e.status === "COMPLETED").length;
@@ -160,11 +159,10 @@ function renderBook1() {
     `;
   }
 
-    if (latestEl) {
+  if (latestEl) {
     latestEl.textContent = "ARCHIVE STATUS: Experiments 01–25 Documented (Part 1 & Part 2)";
   }
 
-  // Render the 3 clean Part Cards
   container.innerHTML = SIDIBAY_DATA.book1
     .map(
       (item, idx) => `
@@ -178,6 +176,7 @@ function renderBook1() {
           <p class="card-text">${item.summary}</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openBook1Modal(${idx})">View Record</button>
           ${
             item.pdfUrl
               ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open PDF</a>`
@@ -189,10 +188,9 @@ function renderBook1() {
     )
     .join("");
 
-  // Scientific Photography Gallery (Displays your cool experiment photos)
   if (photoWrap) {
     const photos = [
-      { src: "assets/images/bg-1.jpg", title: "Exp 16: Hydraulic Scissor / X Lifter & Studio Bench" },
+      { src: "assets/images/bg-1.jpg", title: "Workshop Bench & Mechanical Prototypes" },
       { src: "assets/images/bg-2.jpg", title: "Electronics Soldering & Circuit Assembly" },
       { src: "assets/images/bg-3.jpg", title: "Arduino & Relay Control Testing" }
     ];
@@ -210,6 +208,14 @@ function renderBook1() {
       .join("");
   }
 }
+
+window.enlargeExperimentPhoto = function(src, caption) {
+  showModal(
+    "SCIENTIFIC PHOTOGRAPHY GALLERY",
+    caption,
+    `<img src="${src}" alt="${caption}" style="width:100%; max-height:70vh; object-fit:contain; border-radius:12px; border:1px solid rgba(0,229,255,0.3); background:#040914;" />`
+  );
+};
 
 window.openBook1Modal = function(idx) {
   const partObj = SIDIBAY_DATA.book1[idx];
@@ -242,54 +248,6 @@ window.openBook1Modal = function(idx) {
     `
   );
 };
-
-window.openBook1Modal = function(idx) {
-  const partObj = SIDIBAY_DATA.book1[idx];
-  if (!partObj) return;
-
-  const exps = partObj.experiments || [];
-  const expHtml =
-    exps.length === 0
-      ? `<p style="color:var(--text-silver); margin:1rem 0;">Experiments 26 onwards are scheduled for upcoming documentation.</p>`
-      : exps
-          .map(
-            (e) => `
-            <details style="background:rgba(4,10,24,0.65); border:1px solid rgba(0,229,255,0.22); border-radius:10px; padding:0.85rem 1rem; margin-bottom:0.75rem;">
-              <summary style="cursor:pointer; font-weight:700; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                <span>Exp ${e.num}: ${e.title}</span>
-                ${getStatusBadge(e.status)}
-              </summary>
-              <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid rgba(200,212,230,0.15); font-size:0.9rem;">
-                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Aim:</strong> ${e.aim}</p>
-                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Theory:</strong> ${e.theory}</p>
-                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Materials:</strong> ${e.materials}</p>
-                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Procedure:</strong> ${e.procedure}</p>
-                <p style="margin-bottom:0.5rem;"><strong style="color:var(--cyan);">Observations:</strong> ${e.observations}</p>
-                <p style="margin-bottom:0;"><strong style="color:var(--cyan);">Conclusion:</strong> ${e.conclusion}</p>
-              </div>
-            </details>
-          `
-          )
-          .join("");
-
-  showModal(
-    partObj.part,
-    partObj.title,
-    `
-      <p style="margin-bottom:1rem; color:var(--text-silver);">${partObj.summary}</p>
-      <div style="margin-bottom:1.25rem;">${expHtml}</div>
-      ${
-        partObj.pdfUrl
-          ? `<div style="display:flex; gap:0.6rem; flex-wrap:wrap; border-top:1px solid rgba(200,212,230,0.2); padding-top:1rem;">
-               <a href="${partObj.pdfUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Full PDF</a>
-               <a href="${partObj.pdfUrl}" download class="btn btn-secondary btn-sm">Download PDF</a>
-             </div>`
-          : ""
-      }
-    `
-  );
-}
-
 function renderBook2(selectedCategory) {
   const container = document.getElementById("book2Container");
   const filterWrap = document.getElementById("book2Filters");
@@ -310,7 +268,34 @@ function renderBook2(selectedCategory) {
       .join("");
   }
 
-   function renderBook3() {
+  const filtered =
+    selectedCategory === "ALL"
+      ? SIDIBAY_DATA.book2
+      : SIDIBAY_DATA.book2.filter((p) => p.category === selectedCategory);
+
+  container.innerHTML = filtered
+    .map((proj) => {
+      const originalIndex = SIDIBAY_DATA.book2.findIndex((p) => p.id === proj.id);
+      return `
+        <article class="glass-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <span class="card-id">${proj.id} • ${proj.category}</span>
+              ${getStatusBadge(proj.status)}
+            </div>
+            <h3 class="card-title">${proj.title}</h3>
+            <p class="card-text">${proj.summary}</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook2Modal(${originalIndex})">
+            View Full Log →
+          </button>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderBook3() {
   const container = document.getElementById("book3Container");
   if (!container) return;
 
@@ -405,7 +390,6 @@ function renderActivity() {
     )
     .join("");
 }
-
 /* --------------------------------------------------------------------------
    6. TECHNICAL RECORD MODAL & BRUSHED-SILVER IDENTIFICATION PLATES
    -------------------------------------------------------------------------- */
@@ -428,6 +412,56 @@ function showModal(eyebrow, title, htmlContent) {
   document.getElementById("modalTitle").textContent = title;
   document.getElementById("modalBody").innerHTML = htmlContent;
   document.getElementById("recordModal").classList.add("open");
+}
+
+function openBook2Modal(idx) {
+  const p = SIDIBAY_DATA.book2[idx];
+  showModal(
+    `BOOK 2 • ${p.category}`,
+    p.title,
+    `
+      <div class="id-plate">
+        <div><strong>SIDIBAY ENGINEERING &amp; ROBOTICS</strong><br/>ID: <strong>${p.id}</strong> | MODEL: <strong>${p.modelCode}</strong></div>
+        <div>REV: <strong>${p.revision}</strong><br/>STATUS: <strong>${p.status}</strong></div>
+      </div>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Project Overview:</strong> ${p.summary}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Addressed:</strong> ${p.problem || "Defined in initial concept specification; detailed engineering requirements under development."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Mechanical Design:</strong> ${p.mechanicalDesign || "Pending CAD/sketch layout and dimensional sizing."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Electronics &amp; Control:</strong> ${p.electronics || "Controller, sensor pinout, and power architecture scheduled for design stage."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Testing &amp; Verification:</strong> ${p.testing || "No physical test results recorded yet (honest archive status)."}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Safety &amp; Engineering Review:</strong> ${p.safetyNotes || "Standard electrical, battery, and moving-part precautions apply prior to bench testing."}</p>
+      <p><strong style="color:#fff;">Costing &amp; Sourcing:</strong> ${p.costing || "Component BOM and estimated costs to be logged prior to procurement."}</p>
+    `
+  );
+}
+
+function openBook3Modal(idx) {
+  const f = SIDIBAY_DATA.book3[idx];
+  showModal(
+    `${f.id} • ${f.ref}`,
+    f.title,
+    `
+      <div style="margin-bottom:1rem;">${getStatusBadge(f.status)}</div>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Encountered:</strong> ${f.problem}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Root Cause Analysis:</strong> ${f.cause}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Corrective Action:</strong> ${f.action}</p>
+      <p><strong style="color:#fff;">Engineering Lesson Learned:</strong> ${f.lesson}</p>
+    `
+  );
+}
+
+function openBook4Modal(idx) {
+  const idea = SIDIBAY_DATA.book4[idx];
+  showModal(
+    `${idea.id} • RECORDED ${idea.date}`,
+    idea.title,
+    `
+      <div style="margin-bottom:1rem;">${getStatusBadge(idea.status)}</div>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem / Opportunity:</strong> ${idea.problem}</p>
+      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Proposed Solution:</strong> ${idea.solution}</p>
+      <p><strong style="color:#fff;">Core Engineering Principles:</strong> ${idea.principles}</p>
+    `
+  );
 }
 
 /* --------------------------------------------------------------------------
@@ -483,7 +517,7 @@ function initDustParticles() {
     alpha: Math.random() * 0.35 + 0.12
   }));
 
-     function animate() {
+  function animate() {
     ctx.clearRect(0, 0, w, h);
     particles.forEach((p) => {
       p.x += p.dx;
@@ -500,31 +534,4 @@ function initDustParticles() {
     requestAnimationFrame(animate);
   }
   animate();
-}
-
-  const filtered =
-    selectedCategory === "ALL"
-      ? SIDIBAY_DATA.book2
-      : SIDIBAY_DATA.book2.filter((p) => p.category === selectedCategory);
-
-  container.innerHTML = filtered
-    .map((proj) => {
-      const originalIndex = SIDIBAY_DATA.book2.findIndex((p) => p.id === proj.id);
-      return `
-        <article class="glass-card">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
-              <span class="card-id">${proj.id} • ${proj.category}</span>
-              ${getStatusBadge(proj.status)}
-            </div>
-            <h3 class="card-title">${proj.title}</h3>
-            <p class="card-text">${proj.summary}</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook2Modal(${originalIndex})">
-            View Full Log →
-          </button>
-        </article>
-      `;
-    })
-    .join("");
 }
