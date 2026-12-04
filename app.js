@@ -12,12 +12,24 @@ document.addEventListener("DOMContentLoaded", () => {
   initDustParticles();
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  initIntroScreen();
+  initNavigationAndScrollSpy();
+  initBackToTop();
+  renderAllArchiveSections();
+  initModalControls();
+  initSlidingWords();
+  initDustParticles();
+  initLiveRevealChoreography();
+});
+
 /* --------------------------------------------------------------------------
    1. CINEMATIC STARTUP SCREEN (~6 SECONDS, ONCE PER SESSION)
    -------------------------------------------------------------------------- */
 function initIntroScreen() {
   const introScreen = document.getElementById("introScreen");
   const skipBtn = document.getElementById("skipIntroBtn");
+  const homeSec = document.getElementById("home");
   if (!introScreen) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,10 +38,14 @@ function initIntroScreen() {
   const hideIntro = () => {
     introScreen.classList.add("hidden");
     sessionStorage.setItem("sidibay_intro_seen", "true");
+    if (homeSec) {
+      setTimeout(() => homeSec.classList.add("is-visible"), 150);
+    }
   };
 
   if (alreadyShown || prefersReducedMotion) {
     introScreen.style.display = "none";
+    if (homeSec) homeSec.classList.add("is-visible");
     return;
   }
 
@@ -699,4 +715,50 @@ function initDustParticles() {
     requestAnimationFrame(animate);
   }
   animate();
+}
+
+/* --------------------------------------------------------------------------
+   9. LIVE PAGE ASSEMBLY & BI-DIRECTIONAL SCROLL CHOREOGRAPHY
+   -------------------------------------------------------------------------- */
+function initLiveRevealChoreography() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const sections = document.querySelectorAll("main section");
+  sections.forEach((sec) => {
+    if (sec.id !== "home") sec.classList.add("reveal-section");
+  });
+
+  const cards = document.querySelectorAll(".glass-card");
+  cards.forEach((card, idx) => {
+    card.classList.add("reveal-card");
+    card.style.transitionDelay = `${(idx % 4) * 75}ms`;
+  });
+
+  const cardObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+  );
+  cards.forEach((c) => cardObserver.observe(c));
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else if (entry.target.id !== "home") {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  sections.forEach((sec) => sectionObserver.observe(sec));
 }
