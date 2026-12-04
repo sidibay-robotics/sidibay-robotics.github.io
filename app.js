@@ -534,9 +534,9 @@ function initSlidingWords() {
   const words = [
     "Mechanical Engineering",
     "Robotics & Automation",
-    "Arduino & Embedded Systems",
+    "Arduino & Systems",
     "Hydraulic Mechanisms",
-    "Scientific Experimentation",
+    "Scientific Experiments",
     "Prototype Development"
   ];
   let index = 0;
