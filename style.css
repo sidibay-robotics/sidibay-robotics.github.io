@@ -629,10 +629,14 @@ body {
 /* ---------- TECHNICAL RECORD MODAL / DRAWER ---------- */
 .modal-backdrop {
   position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(2, 6, 16, 0.82);
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background: rgba(2, 6, 16, 0.85);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
