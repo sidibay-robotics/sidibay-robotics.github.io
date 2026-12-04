@@ -248,7 +248,11 @@ window.openBook1Modal = function(idx) {
     `
   );
 };
+
+let book2CurrentCategory = "ALL";
+
 function renderBook2(selectedCategory) {
+  if (selectedCategory) book2CurrentCategory = selectedCategory;
   const container = document.getElementById("book2Container");
   const filterWrap = document.getElementById("book2Filters");
   if (!container) return;
@@ -259,7 +263,7 @@ function renderBook2(selectedCategory) {
     filterWrap.innerHTML = categories
       .map(
         (cat) => `
-        <button type="button" class="btn btn-sm ${cat === selectedCategory ? "btn-primary" : "btn-secondary"}"
+        <button type="button" class="btn btn-sm ${cat === book2CurrentCategory ? "btn-primary" : "btn-secondary"}"
           onclick="renderBook2('${cat.replace(/'/g, "\\'")}')">
           ${cat}
         </button>
@@ -269,26 +273,32 @@ function renderBook2(selectedCategory) {
   }
 
   const filtered =
-    selectedCategory === "ALL"
+    book2CurrentCategory === "ALL"
       ? SIDIBAY_DATA.book2
-      : SIDIBAY_DATA.book2.filter((p) => p.category === selectedCategory);
+      : SIDIBAY_DATA.book2.filter((p) => p.category === book2CurrentCategory);
 
   container.innerHTML = filtered
     .map((proj) => {
       const originalIndex = SIDIBAY_DATA.book2.findIndex((p) => p.id === proj.id);
+      const subject = encodeURIComponent(`Project Inquiry: ${proj.id} — ${proj.title}`);
       return `
         <article class="glass-card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
-              <span class="card-id">${proj.id} • ${proj.category}</span>
+              <span class="card-id">${proj.id} • ${proj.modelCode}</span>
               ${getStatusBadge(proj.status)}
             </div>
             <h3 class="card-title">${proj.title}</h3>
             <p class="card-text">${proj.summary}</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openBook2Modal(${originalIndex})">
-            View Full Log →
-          </button>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:auto;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openBook2Modal(${originalIndex})">
+              Inspect Specs →
+            </button>
+            <a href="mailto:osmansidibay6@://gmail.com{subject}" class="btn btn-secondary btn-sm">
+              Inquire
+            </a>
+          </div>
         </article>
       `;
     })
@@ -414,8 +424,33 @@ function showModal(eyebrow, title, htmlContent) {
   document.getElementById("recordModal").classList.add("open");
 }
 
+window.switchBook2Tab = function(tabName) {
+  document.querySelectorAll(".b2-tab-panel").forEach((el) => {
+    el.style.display = el.dataset.tab === tabName ? "block" : "none";
+  });
+  document.querySelectorAll(".b2-tab-btn").forEach((btn) => {
+    const active = btn.dataset.tab === tabName;
+    btn.className = `btn btn-sm b2-tab-btn ${active ? "btn-primary" : "btn-secondary"}`;
+  });
+};
+
 function openBook2Modal(idx) {
   const p = SIDIBAY_DATA.book2[idx];
+  const stages = ["1. CONCEPT", "2. RESEARCH", "3. DESIGN", "4. PROTOTYPE", "5. TESTING", "6. REVIEW", "7. RELEASE"];
+  const activeStep =
+    p.status === "CONCEPT" ? 0 :
+    p.status === "IN PROGRESS" ? 3 :
+    p.status === "TESTING" ? 4 : 6;
+
+  const lifecycleHtml = stages
+    .map((st, i) => {
+      const done = i <= activeStep;
+      return `<span style="font-family:var(--font-mono); font-size:0.68rem; padding:0.25rem 0.55rem; border-radius:6px; border:1px solid ${done ? "var(--cyan)" : "rgba(200,212,230,0.2)"}; background:${done ? "rgba(0,229,255,0.14)" : "transparent"}; color:${done ? "#fff" : "var(--text-muted)"};">${st}</span>`;
+    })
+    .join("");
+
+  const subject = encodeURIComponent(`Project Collaboration / Inquiry: ${p.id} — ${p.title}`);
+
   showModal(
     `BOOK 2 • ${p.category}`,
     p.title,
@@ -424,13 +459,38 @@ function openBook2Modal(idx) {
         <div><strong>SIDIBAY ENGINEERING &amp; ROBOTICS</strong><br/>ID: <strong>${p.id}</strong> | MODEL: <strong>${p.modelCode}</strong></div>
         <div>REV: <strong>${p.revision}</strong><br/>STATUS: <strong>${p.status}</strong></div>
       </div>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Project Overview:</strong> ${p.summary}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Problem Addressed:</strong> ${p.problem || "Defined in initial concept specification; detailed engineering requirements under development."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Mechanical Design:</strong> ${p.mechanicalDesign || "Pending CAD/sketch layout and dimensional sizing."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Electronics &amp; Control:</strong> ${p.electronics || "Controller, sensor pinout, and power architecture scheduled for design stage."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Testing &amp; Verification:</strong> ${p.testing || "No physical test results recorded yet (honest archive status)."}</p>
-      <p style="margin-bottom:0.85rem;"><strong style="color:#fff;">Safety &amp; Engineering Review:</strong> ${p.safetyNotes || "Standard electrical, battery, and moving-part precautions apply prior to bench testing."}</p>
-      <p><strong style="color:#fff;">Costing &amp; Sourcing:</strong> ${p.costing || "Component BOM and estimated costs to be logged prior to procurement."}</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:1.1rem;">
+        ${lifecycleHtml}
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.1rem; border-bottom:1px solid rgba(200,212,230,0.2); padding-bottom:0.75rem;">
+        <button type="button" class="btn btn-primary btn-sm b2-tab-btn" data-tab="overview" onclick="switchBook2Tab('overview')">Overview</button>
+        <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="engineering" onclick="switchBook2Tab('engineering')">Mechanical &amp; Electronics</button>
+        <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="testing" onclick="switchBook2Tab('testing')">Testing &amp; Safety</button>
+        <button type="button" class="btn btn-secondary btn-sm b2-tab-btn" data-tab="costing" onclick="switchBook2Tab('costing')">Costing &amp; Inquiry</button>
+      </div>
+
+      <div class="b2-tab-panel" data-tab="overview" style="display:block;">
+        <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Project Overview:</strong> ${p.summary}</p>
+        <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Problem Addressed:</strong> ${p.problem || "Defined in initial concept specification; detailed requirements under development."}</p>
+        <p><strong style="color:#fff;">Current Lifecycle Stage:</strong> ${p.status} (Honest archive status — not a commercial off-the-shelf unit).</p>
+      </div>
+
+      <div class="b2-tab-panel" data-tab="engineering" style="display:none;">
+        <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Mechanical Design:</strong> ${p.mechanicalDesign || "Pending CAD/sketch layout and dimensional sizing."}</p>
+        <p><strong style="color:#fff;">Electronics &amp; Control:</strong> ${p.electronics || "Controller, sensor pinout, and power architecture scheduled for design stage."}</p>
+      </div>
+
+      <div class="b2-tab-panel" data-tab="testing" style="display:none;">
+        <p style="margin-bottom:0.8rem;"><strong style="color:#fff;">Testing &amp; Verification:</strong> ${p.testing || "No physical test results recorded yet (honest archive status)."}</p>
+        <p><strong style="color:#fff;">Safety &amp; Engineering Review:</strong> ${p.safetyNotes || "Standard electrical, battery, and moving-part precautions apply prior to bench testing."}</p>
+      </div>
+
+      <div class="b2-tab-panel" data-tab="costing" style="display:none;">
+        <p style="margin-bottom:1rem;"><strong style="color:#fff;">Costing &amp; Sourcing:</strong> ${p.costing || "Component BOM and estimated costs to be logged prior to procurement."}</p>
+        <a href="mailto:osmansidibay6@://gmail.com{subject}" class="btn btn-primary btn-sm">Inquire / Collaborate on ${p.id} →</a>
+      </div>
     `
   );
 }
